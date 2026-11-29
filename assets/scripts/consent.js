@@ -138,8 +138,19 @@ function buildBanner() {
       denyConsent();
     }
     element.hidden = true;
+    reserveSpace(element);
   });
   return element;
+}
+
+/**
+ * The banner is fixed over the bottom of the screen. Keep that much space
+ * free at the end of the page, so the footer can scroll clear of it.
+ * A custom property set through the CSSOM is allowed by the CSP
+ */
+function reserveSpace(element) {
+  const height = element.hidden ? 0 : element.offsetHeight;
+  document.documentElement.style.setProperty("--consent-height", `${height}px`);
 }
 
 /**
@@ -151,11 +162,16 @@ function showBanner(focus) {
   if (!banner) {
     banner = buildBanner();
     document.body.prepend(banner);
+    // The banner wraps to more lines on a narrow screen
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => reserveSpace(banner)).observe(banner);
+    }
   }
   banner.hidden = false;
+  reserveSpace(banner);
   if (focus) {
+    // The banner is fixed on screen, so it needs no scroll
     banner.querySelector("button").focus({ preventScroll: true });
-    banner.scrollIntoView({ block: "nearest" });
   }
 }
 

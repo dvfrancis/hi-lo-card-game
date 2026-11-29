@@ -143,7 +143,11 @@ new third-party host must be added to the CSP in that template.
 `assets/scripts/consent.js` (loaded with `defer` on every page except `game.html`) sets Consent
 Mode to denied, shows a banner, and loads gtag.js only after Accept. The choice is in
 `localStorage` under `hi-lo-cookie-consent`; the footer's "Cookie settings" button shows the
-banner again. The measurement ID `G-KQEX5744PM` is shared with dominicfrancis.co.uk and
+banner again. The banner is fixed over the bottom of the screen, so it never moves the page.
+While it shows, `consent.js` sets `--consent-height` on `<html>` through the CSSOM. The CSP does
+not block CSSOM writes, and this is the one script-set style; style everything else with
+classes. The `body` padding and the `html` `scroll-padding-bottom` read that property.
+The measurement ID `G-KQEX5744PM` is shared with dominicfrancis.co.uk and
 reports are filtered by host name. `privacy.html` lists every cookie and storage item; update
 it when that changes.
 

@@ -387,7 +387,7 @@ The website is designed to appeal to all demographics, but the following persona
 
 - Cookie consent:
 
-    - On the first visit, a banner at the top of the page asks the visitor to accept or reject analytics cookies.
+    - On the first visit, a banner at the bottom of the screen asks the visitor to accept or reject analytics cookies.
     - Reject takes one click, the same as Accept.
     - Google Analytics loads only after Accept. With Reject, or no choice, it never loads and sets no cookies.
     - The "Cookie settings" button in each footer shows the banner again. A reject after an accept removes the Google Analytics cookies.

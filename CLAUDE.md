@@ -18,16 +18,21 @@ Pages at the repo root: `index.html` (the game table, which is the home page), `
 to `index.html` for old links).
 The visual world is an uncut printer's press sheet; see `.impeccable/surfaces/index-html.md`
 for the direction contract and `DESIGN.md` for tokens.
-Dark mode follows `prefers-color-scheme`. It remaps the tokens in a `@media` block under
-Tokens, and a `.card` rule in that block restores the light print so cards stay white stock.
-Component overrides for dark mode sit in a second `@media` block at the end of `styles.css`,
-so they win on source order. Use tokens for any new colour, never a literal.
+Dark mode follows `prefers-color-scheme` unless the visitor picks a theme with the footer
+"Theme" button. `assets/scripts/theme.js` (loaded in the head without `defer`, so a picked theme
+applies before first paint) sets `data-theme="light"` or `"dark"` on `<html>` and stores it in
+`localStorage` under `hi-lo-theme`. Every dark rule exists twice in `styles.css`: under
+`@media (prefers-color-scheme: dark)` scoped to `:root:not([data-theme="light"])`, and again
+under `:root[data-theme="dark"]`. Change both copies together. The token block sits under
+Tokens, with a `.card` rule that restores the light print so cards stay white stock; component
+overrides sit at the end of the file so they win on source order. Use tokens for any new
+colour, never a literal.
 
 ## Commands
 
 ```bash
 npm install          # dev dependencies (Jest toolchain only; the site itself has none)
-npm test             # 2 suites, 40 tests, all passing
+npm test             # 3 suites, 45 tests, all passing
 npx jest assets/scripts/tests/general.test.js   # single suite
 npx jest -t "should update copyright year"      # single test by name
 ./build.sh           # build static site into deploy/
@@ -39,11 +44,12 @@ root with any static server; the pages use relative paths and work either way.
 
 ## Tests
 
-Two suites, 40 tests, all passing. They live in `assets/scripts/tests/` and cover
+Three suites, 45 tests, all passing. They live in `assets/scripts/tests/` and cover
 `updateCopyrightYear` and `leaveGame`, plus the pure decision helpers
 extracted from `game.js` in #84 — `judgeGuess`, `roundIsWon`, `isValidWager`,
 `aceValueFor`/`amendCardsObject`/`decideAces`, `nextGameState` and `resolveHighScore` —
-and the card helpers `isValidCardCode`, `isValidHand`, `cardName` and `faceMarkup` (#97).
+and the card helpers `isValidCardCode`, `isValidHand`, `cardName` and `faceMarkup` (#97),
+and the theme helpers in `theme.js` (`theme.test.js`).
 Those helpers hold the decisions only; the callers keep every DOM and state side effect,
 so the tests never stand up a game DOM. The rest of `game.js` stays uncovered, which is
 why statement coverage sits around 24%.

@@ -61,9 +61,11 @@
 /* Dark mode: the sheet printed in reverse. The ink is a solid flood, and the
    type, rules and marks knock out to stock. Process red and cyan go up in
    lightness so they keep their contrast on the flood. The cards stay white
-   card stock (see the .card rule in this block), as cards on a dark table do. */
+   card stock (see the .card rule in this block), as cards on a dark table do.
+   Dark mode follows the device unless the visitor picks a theme: theme.js sets
+   data-theme="light" or "dark" on <html>. "light" turns the device rule off. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --stock: #151515;
     --ink: #F3F1EC;
     --red: #FF5A5F;
@@ -75,7 +77,7 @@
   }
 
   /* The cards keep the light print */
-  .card {
+  :root:not([data-theme="light"]) .card {
     --stock: #FFFFFF;
     --ink: #111111;
     --red: #D7262E;
@@ -85,6 +87,29 @@
     --hair: rgba(17, 17, 17, 0.28);
     color: var(--ink);
   }
+}
+
+/* The same tokens when the visitor picks Dark with the theme button */
+:root[data-theme="dark"] {
+  --stock: #151515;
+  --ink: #F3F1EC;
+  --red: #FF5A5F;
+  --red-deep: #FF8286;
+  --cyan: #2DBDEE;
+  --cyan-deep: #6BD0F3;
+  --hair: rgba(243, 241, 236, 0.3);
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .card {
+  --stock: #FFFFFF;
+  --ink: #111111;
+  --red: #D7262E;
+  --red-deep: #B51D24;
+  --cyan: #00A3DA;
+  --cyan-deep: #008CBC;
+  --hair: rgba(17, 17, 17, 0.28);
+  color: var(--ink);
 }
 
 /* Base */
@@ -1054,6 +1079,7 @@ kbd {
 .foot-links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 20px;
 }
 
@@ -1529,20 +1555,39 @@ kbd {
    rules above. The tokens are remapped in the dark block under Tokens. */
 @media (prefers-color-scheme: dark) {
   /* The live card is black on a black flood, so its edge is printed in stock */
-  .slot.is-live .front {
+  :root:not([data-theme="light"]) .slot.is-live .front {
     box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.55);
   }
-
+  
   /* The legend names the black plate, which is now the flood itself */
-  .plates .k100 {
+  :root:not([data-theme="light"]) .plates .k100 {
     background: #111111;
     outline: 1px solid var(--hair);
   }
-
+  
   /* Type on a red or cyan fill prints in the flood colour */
-  .tab-lo,
-  .aces .chip,
-  .chip-btn:hover {
+  :root:not([data-theme="light"]) .tab-lo,
+  :root:not([data-theme="light"]) .aces .chip,
+  :root:not([data-theme="light"]) .chip-btn:hover {
     color: var(--stock);
   }
+}
+
+/* The same rules when the visitor picks Dark with the theme button */
+/* The live card is black on a black flood, so its edge is printed in stock */
+:root[data-theme="dark"] .slot.is-live .front {
+  box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.55);
+}
+
+/* The legend names the black plate, which is now the flood itself */
+:root[data-theme="dark"] .plates .k100 {
+  background: #111111;
+  outline: 1px solid var(--hair);
+}
+
+/* Type on a red or cyan fill prints in the flood colour */
+:root[data-theme="dark"] .tab-lo,
+:root[data-theme="dark"] .aces .chip,
+:root[data-theme="dark"] .chip-btn:hover {
+  color: var(--stock);
 }

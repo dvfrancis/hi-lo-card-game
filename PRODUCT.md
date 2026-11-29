@@ -11,7 +11,7 @@ web
 Static HTML, CSS and JavaScript, with no build step for the site.
 
 - The redesign removes Bootstrap 5.3.3. Hand-written CSS replaces it.
-- The game logic in `assets/scripts/game.js` stays. Its Jest tests must continue to pass. The suite has 40 tests after the website audit added the card tests.
+- The game logic in `assets/scripts/game.js` stays. Its Jest tests must continue to pass. The suite has 45 tests after the website audit added the card tests and dark mode added the theme tests.
 - `build.sh` deploys an allowlist of pages and the `assets/` folder to S3 and CloudFront.
 - A new top-level page ships only after it is added to the `PAGES` array in `build.sh`.
 

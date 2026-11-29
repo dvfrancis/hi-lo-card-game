@@ -182,7 +182,7 @@ The palette is a four-colour print run, with each process colour given one job i
 Tints of the three inks at 75, 50 and 25 percent appear only inside the colour bars and plate swatches.
 
 ### Dark mode
-The site follows the visitor's `prefers-color-scheme` setting. In dark mode the sheet is printed in reverse: the ink is a solid flood, and type, rules and marks knock out to stock. The tokens are remapped, not inverted.
+The site follows the visitor's `prefers-color-scheme` setting. The "Theme" button in the footer overrides it with Light or Dark, and Auto hands the choice back to the device. In dark mode the sheet is printed in reverse: the ink is a solid flood, and type, rules and marks knock out to stock. The tokens are remapped, not inverted.
 
 - **Flood** (#151515): the sheet background. It takes the place of Stock White.
 - **Knockout** (#F3F1EC): text, rules, borders, focus rings and marks. It takes the place of Press Black.

@@ -24,7 +24,7 @@ DISTRIBUTION_ID="E3BVAHCA09RLS3"
 # stray file at the root can't silently end up on the bucket.
 # documentation/ is Code Institute assessment material; package.json/jest are
 # test tooling only. Neither belongs on the live site.
-PAGES=(index.html game.html faq.html 404.html robots.txt sitemap.xml)
+PAGES=(index.html game.html faq.html privacy.html 404.html robots.txt sitemap.xml)
 
 rm -rf "$OUT"
 mkdir -p "$OUT"

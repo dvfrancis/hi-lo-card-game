@@ -1,7 +1,8 @@
 /* HI | LO: the uncut press sheet.
    White stock, black ink, process red and process cyan. */
 
-/* Fonts, self-hosted. Both are variable fonts: one file serves every weight. */
+/* Fonts, self-hosted. Both are variable fonts: one file serves every weight.
+   Both use the SIL Open Font License 1.1. The licence texts are in assets/fonts/. */
 @font-face {
   font-family: "Big Shoulders Display";
   font-style: normal;
@@ -989,6 +990,50 @@ kbd {
   color: var(--red-deep);
 }
 
+/* Cookie consent banner, added by consent.js at the top of the page */
+.consent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 14px var(--gutter);
+  border-bottom: 2px solid var(--ink);
+  background: var(--stock);
+  font-size: 0.9375rem;
+}
+
+.consent-title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.consent p {
+  flex: 1 1 32ch;
+  max-width: 64ch;
+}
+
+.consent-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Footer links and the cookie settings button */
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.foot .text-btn {
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
 /* Leave dialog */
 .sheet-dialog {
   width: min(32rem, calc(100% - 32px));
@@ -1074,6 +1119,71 @@ kbd {
 .doc .lead + .tab-deal,
 .doc .actions {
   margin-top: 28px;
+}
+
+/* Privacy notice */
+.legal .updated {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+
+.legal h3 {
+  margin-top: 36px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.legal p,
+.legal ul,
+.legal .table-wrap {
+  margin-top: 12px;
+}
+
+.legal ul {
+  padding-left: 1.2em;
+}
+
+.legal li + li {
+  margin-top: 6px;
+}
+
+.legal code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.legal .text-btn {
+  min-height: 0;
+  font-size: inherit;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--hair);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-wrap th {
+  border-bottom: 2px solid var(--ink);
+  font-weight: 700;
 }
 
 .rules {

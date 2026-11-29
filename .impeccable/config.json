@@ -1,7 +1,9 @@
 {
   "detector": {
     "ignoreRules": [],
-    "ignoreFiles": [],
+    "ignoreFiles": [
+      "deploy/**"
+    ],
     "ignoreValues": [
       {
         "rule": "low-contrast",

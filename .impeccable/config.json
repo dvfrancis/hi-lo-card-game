@@ -1,0 +1,100 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "deploy/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "faq.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.177Z",
+        "reason": "Checked in the browser: the only flag is the Deal tab, where the detector pairs dark --stock with light --red. Rendered: 4.99:1 light, 5.98:1 dark, 39px bold"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.205Z",
+        "reason": "Checked in the browser: the only flag is the Deal tab, where the detector pairs dark --stock with light --red. Rendered: 4.99:1 light, 5.98:1 dark, 39px bold"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.233Z",
+        "reason": "Checked in the browser: the only flag is the Deal tab, where the detector pairs dark --stock with light --red. Rendered: 4.99:1 light, 5.98:1 dark, 39px bold"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.256Z",
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "faq.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.280Z",
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.308Z",
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.340Z",
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "documentation/redesign/share/og-image.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.375Z",
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.402Z",
+        "reason": "Checked: slug cells have 9px text inset from the hairline dividers; Points, the first cell, has no divider and aligns to the sheet edge by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "faq.html"
+        ],
+        "createdAt": "2026-11-29T18:02:14.431Z",
+        "reason": "Checked: each summary has 12px top padding, so text sits 14px below the 2px rule over the question list"
+      }
+    ]
+  }
+}

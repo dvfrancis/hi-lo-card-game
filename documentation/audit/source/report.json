@@ -1,0 +1,372 @@
+{
+  "title": "Website Audit: HI | LO",
+  "subtitle": "Technical audit of the 2026 redesign",
+  "preparedFor": "Dominic Francis",
+  "url": "hi-lo.dominicfrancis.co.uk",
+  "date": "November 2026",
+  "footer": "HI | LO | Website audit",
+  "audience": "internal",
+  "accentColor": "D7262E",
+  "summaryIntro": "This report follows ASD-STE100. The audit examined the redesign branch (pull request #92) and the live site.",
+  "summary": [
+    "Accessibility: axe-core found 0 violations on all pages and in all game states.",
+    "Performance: PageSpeed Insights gives 100 in all four categories on a phone and on a computer.",
+    "Layout shift: the controls moved when the cards were dealt (#103), and the cookie banner moved the page (#105). Both are fixed. CLS is now 0 on a phone and 0.001 on a computer.",
+    "Security: the live site sent no security response headers. A CloudFront policy now sends all six, and the CSP is enforced (#93).",
+    "SEO: the robots file, the sitemap and the share metadata were missing. Pull request #92 adds them. Google Search Console accepts the sitemap.",
+    "Eleven findings became issues, plus the open issue #83 for analytics. All are fixed and live."
+  ],
+  "performance": {
+    "desktopIntro": "PageSpeed Insights lab test on the live site, 29 November 2026, after the fixes in #103 and #105. The first values are in the notes. Real-user data (CrUX) shows No Data, because the site has too few visitors.",
+    "desktop": [
+      [
+        "First Contentful Paint",
+        "0.3 s",
+        "Good. The limit is 1.8 s.",
+        "good"
+      ],
+      [
+        "Largest Contentful Paint",
+        "0.3 s",
+        "Good. The limit is 2.5 s. Was 0.4 s.",
+        "good"
+      ],
+      [
+        "Total Blocking Time",
+        "0 ms",
+        "No long scripts block the page.",
+        "good"
+      ],
+      [
+        "Cumulative Layout Shift",
+        "0.001",
+        "Good. Was 0.088, then 0.057 after #103. Fixed in #103 and #105.",
+        "good"
+      ],
+      [
+        "Speed Index",
+        "0.6 s",
+        "Good. Was 0.5 s. This value changes between runs.",
+        "good"
+      ]
+    ],
+    "mobileIntro": "PageSpeed Insights lab test on the live site, with a slow phone and network simulated, 29 November 2026, after the fixes in #103 and #105.",
+    "mobile": [
+      [
+        "First Contentful Paint",
+        "0.9 s",
+        "Good. The limit is 1.8 s.",
+        "good"
+      ],
+      [
+        "Largest Contentful Paint",
+        "0.9 s",
+        "Good. The limit is 2.5 s.",
+        "good"
+      ],
+      [
+        "Total Blocking Time",
+        "0 ms",
+        "No long scripts block the page.",
+        "good"
+      ],
+      [
+        "Cumulative Layout Shift",
+        "0",
+        "Good. Was 0.025.",
+        "good"
+      ],
+      [
+        "Speed Index",
+        "2.4 s",
+        "Good. The limit is 3.4 s. One run gave 3.8 s. This value changes between runs.",
+        "good"
+      ]
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Page weight and layout shift",
+      "intro": "Local measurement in Chrome, without throttle. The layout shift values come from a PerformanceObserver from the start of the page load.",
+      "findings": [
+        [
+          "Requests (game table)",
+          "Pass",
+          "8 requests: HTML, CSS, two scripts, two fonts, the icon and the API."
+        ],
+        [
+          "Transfer size (game table)",
+          "Pass",
+          "About 78 KB. No images on the page. Fonts are subset woff2 files."
+        ],
+        [
+          "Build size",
+          "Pass",
+          "17 files, 292 KB. Was 34 files and about 1.4 MB before #95."
+        ],
+        [
+          "Layout shift at 1350 x 940",
+          "Fixed",
+          "The loading panel was 30 px tall and the wager panel 208 px. The footer moved 160 px. CLS 0.0316 is now 0.0012 (#103)."
+        ],
+        [
+          "Layout shift at 375 x 812",
+          "Fixed",
+          "The prompt grew from one line to three, the aces chip showed and the wager panel replaced a shorter panel. CLS 0.0141 is now 0.0001 (#103, #105)."
+        ],
+        [
+          "Cookie banner shift",
+          "Fixed",
+          "consent.js added the banner at the top of the page. When it showed after the first paint, the page moved down. The banner is now fixed over the bottom of the screen, and focus stays clear of it (#105)."
+        ],
+        [
+          "PageSpeed Insights suggestions",
+          "Pass",
+          "Render-blocking requests, network dependency tree, and minify CSS and JavaScript. None of them lowered a score. theme.js must block, so that a selected theme applies before the first paint."
+        ]
+      ]
+    },
+    {
+      "heading": "Accessibility",
+      "intro": "axe-core 4.10.2 ran on each page and on each state of the game table.",
+      "findings": [
+        [
+          "axe-core: game table, wager state",
+          "Pass",
+          "0 violations."
+        ],
+        [
+          "axe-core: call and result states",
+          "Pass",
+          "0 violations."
+        ],
+        [
+          "axe-core: leave dialog",
+          "Pass",
+          "0 violations. Escape closes the dialog. Focus goes to Keep playing."
+        ],
+        [
+          "axe-core: rules page and 404 page",
+          "Pass",
+          "0 violations."
+        ],
+        [
+          "Contrast of 'incomplete' items",
+          "Pass",
+          "These are decorative layers. Each text pair was calculated. The lowest ratio is 4.93:1."
+        ],
+        [
+          "Keyboard order and focus",
+          "Pass",
+          "The order is logical. Each stop shows a 3 px ink outline."
+        ],
+        [
+          "Timed redirect on the 404 page",
+          "Fixed",
+          "A 15 second refresh failed WCAG 2.2.1. Removed in #96."
+        ],
+        [
+          "Reduced motion",
+          "Pass",
+          "The card turn and the ink settle stop when the visitor asks for reduced motion."
+        ],
+        [
+          "Screen reader pass",
+          "To confirm",
+          "Manual check with VoiceOver or NVDA."
+        ]
+      ]
+    },
+    {
+      "heading": "SEO",
+      "findings": [
+        [
+          "Titles and descriptions",
+          "Pass",
+          "Each page has a unique title and description. The descriptions are now on one line (#98)."
+        ],
+        [
+          "Canonical links",
+          "Pass",
+          "index.html and faq.html have canonical links. game.html points to the table."
+        ],
+        [
+          "robots.txt and sitemap.xml",
+          "Fixed",
+          "Both were missing. Added in #82. The sitemap lists /, /faq.html and /privacy.html."
+        ],
+        [
+          "Share metadata",
+          "Fixed",
+          "No Open Graph or Twitter tags. Added with a 1200 x 630 image in #98."
+        ],
+        [
+          "Icons",
+          "Fixed",
+          "Added an SVG favicon and an Apple touch icon in the new design (#98)."
+        ],
+        [
+          "Indexing",
+          "Pass",
+          "The sitemap was submitted in Google Search Console on 29 November 2026. Status: Success, 3 pages."
+        ]
+      ]
+    },
+    {
+      "heading": "Code quality",
+      "findings": [
+        [
+          "Third-party code",
+          "Pass",
+          "No third-party CSS or JavaScript. Fonts are self-hosted."
+        ],
+        [
+          "Separation of concerns",
+          "Fixed",
+          "Pips used inline style attributes. They now use classes (#97)."
+        ],
+        [
+          "API data in markup",
+          "Fixed",
+          "Card codes went into innerHTML with no check. Each draw is now checked (#97)."
+        ],
+        [
+          "Jest tests",
+          "Pass",
+          "3 suites, 45 tests, all pass. The audit added 11 tests. Dark mode added 5."
+        ],
+        [
+          "No-JavaScript visitors",
+          "Fixed",
+          "The table showed 'Shuffling the deck' with no reason. A noscript message now explains (#98)."
+        ],
+        [
+          "Font licences",
+          "Fixed",
+          "The OFL 1.1 texts are in assets/fonts/ and ship with the fonts (#99)."
+        ]
+      ]
+    },
+    {
+      "heading": "Analytics and privacy",
+      "findings": [
+        [
+          "Google Analytics",
+          "Fixed",
+          "GA4 loads only after the visitor accepts. It uses the measurement ID of dominicfrancis.co.uk (#83)."
+        ],
+        [
+          "Cookie consent",
+          "Fixed",
+          "Accept and Reject have equal weight. Cookie settings in each footer shows the banner again. Reject removes the GA cookies."
+        ],
+        [
+          "Privacy notice",
+          "Fixed",
+          "privacy.html lists each cookie and storage item, each service that receives data, and the rights of the visitor."
+        ]
+      ]
+    },
+    {
+      "heading": "Security",
+      "findings": [
+        [
+          "HTTPS and certificate",
+          "Pass",
+          "Valid TLS certificate until February 2027."
+        ],
+        [
+          "HTTP to HTTPS redirect",
+          "Pass",
+          "301 redirect."
+        ],
+        [
+          "Security response headers",
+          "Fixed",
+          "A CloudFront response headers policy sends all six headers (#93). The CSP is enforced since the redesign went live."
+        ],
+        [
+          "Test code on the bucket",
+          "Fixed",
+          "The build shipped the Jest suites. Removed in #95."
+        ],
+        [
+          "Mixed content",
+          "Pass",
+          "All requests use HTTPS."
+        ],
+        [
+          "Live check with the CSP enforced",
+          "Pass",
+          "A round dealt and finished. Both fonts loaded. GA loaded only after Accept. Reject removed the GA cookies. The console showed no errors."
+        ]
+      ]
+    },
+    {
+      "heading": "User experience",
+      "findings": [
+        [
+          "Play link during a game",
+          "Fixed",
+          "The Play link reloaded the page and lost the game. It now opens the leave dialog (#96)."
+        ],
+        [
+          "Stale assets after deploy",
+          "Fixed",
+          "Fixed asset names with a one-year cache kept old files. Names now carry a content hash (#94)."
+        ],
+        [
+          "Full game, bankruptcy, wager errors",
+          "Pass",
+          "Tested in the browser at 1440 x 900 and 390 x 844."
+        ],
+        [
+          "Dark mode",
+          "Pass",
+          "The site follows the device setting. The Theme button in each footer selects Auto, Light or Dark. The lowest text contrast is 5.98:1 (#102)."
+        ],
+        [
+          "Real phone and other browsers",
+          "To confirm",
+          "Manual check on a phone, in Firefox and in Safari."
+        ]
+      ]
+    }
+  ],
+  "actionIntro": "All findings are fixed. These manual checks stay open.",
+  "actionList": [
+    {
+      "priority": "Consider",
+      "action": "Run GTmetrix and WebPageTest on the live site",
+      "why": "Waterfall data and other devices and networks."
+    },
+    {
+      "priority": "Consider",
+      "action": "Run a screen reader pass, a real phone test, and Firefox and Safari",
+      "why": "These checks cannot run from a headless session."
+    },
+    {
+      "priority": "Consider",
+      "action": "Run W3C HTML validation and a WAVE pass",
+      "why": "A second opinion after axe-core."
+    }
+  ],
+  "closing": true,
+  "closingHeading": "Result",
+  "closingCallout": "The redesign has no accessibility violations, a small page weight and PageSpeed scores of 100 in all categories on a phone and a computer. The security headers with an enforced CSP, analytics with consent, dark mode and the font licences are live.",
+  "source": "Source: audit probe, axe-core 4.10.2, PageSpeed Insights, source review and a live check, 29 November 2026.",
+  "scores": {
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    },
+    "mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100
+    }
+  }
+}

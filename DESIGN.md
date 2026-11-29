@@ -316,7 +316,7 @@ Every focusable element shows a 3px solid ink outline at a 4px offset. The wager
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep every colour to the eight tokens: stock, ink, red, red-deep, red-on-ink, cyan, cyan-deep and hair. In dark mode, use the seven tokens that start with dark-.
+- **Do** keep every colour to the eight tokens: stock, ink, red, red-deep, red-on-ink, cyan, cyan-deep and hair. Dark mode remaps them to the dark- values, except on cards, which keep the light print.
 - **Do** set ranks, scores, wagers, tabs and headings in Big Shoulders Display, and all reading text in Archivo.
 - **Do** use the die-cut tab (18px chamfer) for every primary action, red for go and cyan only for LOWER.
 - **Do** frame each new page with the press marks: registration targets, colour bars and the trim line.

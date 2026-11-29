@@ -1067,16 +1067,28 @@ kbd {
   color: var(--red-deep);
 }
 
-/* Cookie consent banner, added by consent.js at the top of the page */
+/* Cookie consent banner, added by consent.js first in the page, so it is
+   the first stop after the skip link. It is fixed over the bottom of the
+   screen, so the page does not move when it shows. consent.js sets
+   --consent-height while it shows, so the footer can still scroll clear */
 .consent {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 24px;
   padding: 14px var(--gutter);
-  border-bottom: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
   background: var(--stock);
   font-size: 0.9375rem;
+}
+
+body {
+  padding-bottom: var(--consent-height, 0px);
 }
 
 .consent-title {

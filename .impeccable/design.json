@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T11:14:18+00:00",
+  "title": "Design System: HI | LO",
+  "extensions": {
+    "colorMeta": {
+      "stock": {
+        "role": "neutral",
+        "displayName": "Stock White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Press Black",
+        "canonical": "#111111",
+        "oklch": "oklch(17.8% 0.000 89.9)",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Process Red",
+        "canonical": "#D7262E",
+        "oklch": "oklch(56.9% 0.210 25.4)",
+        "tonalRamp": [
+          "#230000",
+          "#480A0B",
+          "#870002",
+          "#B60A1D",
+          "#E23C3D",
+          "#FF6F68",
+          "#FF9D93",
+          "#FFDAD2"
+        ]
+      },
+      "red-deep": {
+        "role": "primary",
+        "displayName": "Press Red",
+        "canonical": "#B51D24",
+        "oklch": "oklch(49.9% 0.185 25.5)",
+        "tonalRamp": [
+          "#230000",
+          "#470D0D",
+          "#840007",
+          "#B21B23",
+          "#D4504B",
+          "#F47C74",
+          "#FFA79E",
+          "#FFDED8"
+        ]
+      },
+      "red-on-ink": {
+        "role": "primary",
+        "displayName": "Red on Ink",
+        "canonical": "#FF5A5F",
+        "oklch": "oklch(68.9% 0.200 22.4)",
+        "tonalRamp": [
+          "#1F0002",
+          "#421214",
+          "#7D0B1B",
+          "#AB2A33",
+          "#DB464C",
+          "#FF686B",
+          "#FF9694",
+          "#FFD7D2"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Process Cyan",
+        "canonical": "#00A3DA",
+        "oklch": "oklch(67.2% 0.136 231.5)",
+        "tonalRamp": [
+          "#000E1A",
+          "#02293A",
+          "#00496D",
+          "#006B96",
+          "#008EC1",
+          "#36B3E8",
+          "#72D7FF",
+          "#C6F7FF"
+        ]
+      },
+      "cyan-deep": {
+        "role": "secondary",
+        "displayName": "Deep Cyan",
+        "canonical": "#008CBC",
+        "oklch": "oklch(60.1% 0.122 231.6)",
+        "tonalRamp": [
+          "#000E1A",
+          "#032939",
+          "#00496C",
+          "#006B94",
+          "#0A8EBE",
+          "#54B1DD",
+          "#85D5FD",
+          "#CEF5FF"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Trim Hairline",
+        "canonical": "rgba(17, 17, 17, 0.28)",
+        "tonalRamp": [
+          "rgba(17, 17, 17, 0.25)",
+          "rgba(17, 17, 17, 0.28)",
+          "rgba(17, 17, 17, 0.5)",
+          "rgba(17, 17, 17, 0.75)"
+        ],
+        "note": "Ink at 28 percent. The 25, 50 and 75 percent ink tints appear only in the colour bars."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The HI | LO masthead. Fixed at 7rem from 1100px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Main heading on text pages."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Question line on the table and round result titles."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Slug line figures and the wager input, with tabular figures."
+      },
+      "tab": {
+        "displayName": "Tab",
+        "purpose": "HIGHER and LOWER, uppercase. Deal uses clamp(2rem, 3.8vw, 3.25rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text. Text pages cap at 68ch."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening sentence on text pages."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Slug line terms and card captions."
+      },
+      "label-strong": {
+        "displayName": "Label Strong",
+        "purpose": "Text buttons, chips, nav links and FAQ questions."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Big Shoulders Display",
+        "files": [
+          "assets/fonts/big-shoulders-display-latin.woff2",
+          "assets/fonts/big-shoulders-display-latin-ext.woff2"
+        ],
+        "weights": "700 900",
+        "role": "Ranks, scores, wagers, tabs, headings and masthead."
+      },
+      {
+        "family": "Archivo",
+        "files": [
+          "assets/fonts/archivo-latin.woff2",
+          "assets/fonts/archivo-latin-ext.woff2"
+        ],
+        "weights": "400 700",
+        "role": "Labels and reading text."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "misregistration-plate",
+        "value": "solid #00A3DA layer, translate 5cqi 5cqi, behind the live card",
+        "purpose": "The only lift in the system. Replaces a shadow."
+      },
+      {
+        "name": "misprint-offset",
+        "value": "cyan copy of the text, translate 3cqi 2cqi, behind red text",
+        "purpose": "404 misprint card."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgba(17, 17, 17, 0.6)",
+        "purpose": "Leave dialog backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Card turn and FAQ chevron."
+      },
+      {
+        "name": "flip",
+        "value": "520ms",
+        "purpose": "Card turn on its die line (rotateY, perspective 1400px)."
+      },
+      {
+        "name": "tab-fill",
+        "value": "160ms ease-out",
+        "purpose": "Tab background change on hover."
+      },
+      {
+        "name": "chevron",
+        "value": "200ms",
+        "purpose": "FAQ chevron turn."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "Card turn, tab fill and chevron cut straight to the end state."
+      },
+      {
+        "name": "ink-settle",
+        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A changed Points or Wager value fades in from 40% opacity and a 2px blur. Reduced motion removes it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 759px",
+        "purpose": "Hide face-down captions, plate legend, tab crop marks and part of the colour bar."
+      },
+      {
+        "name": "tablet",
+        "value": "760px",
+        "purpose": "Show vertical colour bars, mid-edge registration targets and card crop marks."
+      },
+      {
+        "name": "desktop",
+        "value": "1100px",
+        "purpose": "Full press sheet grid layout."
+      },
+      {
+        "name": "card-compact",
+        "value": "@container (max-width: 120px)",
+        "purpose": "Cards print one big rank and suit."
+      },
+      {
+        "name": "touch",
+        "value": "(hover: none) and (pointer: coarse)",
+        "purpose": "Hide the keyboard hint."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "HIGHER tab",
+      "kind": "button",
+      "refersTo": "tab-higher",
+      "description": "Primary call. Red die-cut tab with a chamfered top.",
+      "html": "<button class=\"ds-tab ds-tab-hi\"><span>Higher</span><svg class=\"ds-arrow\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M50 12 92 88H8Z\"/></svg></button>",
+      "css": ":root{--stock:#FFFFFF;--ink:#111111;--red:#D7262E;--red-deep:#B51D24;--red-on-ink:#FF5A5F;--cyan:#00A3DA;--cyan-deep:#008CBC;--hair:rgba(17,17,17,0.28);--display:'Big Shoulders Display','Arial Narrow',sans-serif;--text:'Archivo','Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--flip:520ms;}.ds-tab{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:0.2em;border:0;background:none;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:900;line-height:1;white-space:nowrap;text-transform:uppercase;cursor:pointer;}.ds-tab::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--tab-bg,#D7262E);clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background-color 160ms ease-out;}.ds-tab:active{translate:0 2px;}.ds-tab:focus-visible{outline:3px solid #111111;outline-offset:4px;}.ds-arrow{width:0.55em;height:0.55em;fill:currentColor;}.ds-tab-hi{--tab-bg:#D7262E;color:#FFFFFF;width:320px;height:120px;padding:0 24px;font-size:4rem;}.ds-tab-hi:hover{--tab-bg:#B51D24;}"
+    },
+    {
+      "name": "LOWER tab",
+      "kind": "button",
+      "refersTo": "tab-lower",
+      "description": "Second call. Cyan die-cut tab with black ink.",
+      "html": "<button class=\"ds-tab ds-tab-lo\"><span>Lower</span><svg class=\"ds-arrow\" style=\"rotate:180deg\" viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path d=\"M50 12 92 88H8Z\"/></svg></button>",
+      "css": ":root{--stock:#FFFFFF;--ink:#111111;--red:#D7262E;--red-deep:#B51D24;--red-on-ink:#FF5A5F;--cyan:#00A3DA;--cyan-deep:#008CBC;--hair:rgba(17,17,17,0.28);--display:'Big Shoulders Display','Arial Narrow',sans-serif;--text:'Archivo','Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--flip:520ms;}.ds-tab{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:0.2em;border:0;background:none;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:900;line-height:1;white-space:nowrap;text-transform:uppercase;cursor:pointer;}.ds-tab::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--tab-bg,#D7262E);clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background-color 160ms ease-out;}.ds-tab:active{translate:0 2px;}.ds-tab:focus-visible{outline:3px solid #111111;outline-offset:4px;}.ds-arrow{width:0.55em;height:0.55em;fill:currentColor;}.ds-tab-lo{--tab-bg:#00A3DA;color:#111111;width:320px;height:120px;padding:0 24px;font-size:4rem;}.ds-tab-lo:hover{--tab-bg:#008CBC;}"
+    },
+    {
+      "name": "Deal tab",
+      "kind": "button",
+      "refersTo": "tab-deal",
+      "description": "Every other primary action: Deal, Next round, Leave, Deal me back in.",
+      "html": "<button class=\"ds-tab ds-tab-deal\">Deal</button>",
+      "css": ":root{--stock:#FFFFFF;--ink:#111111;--red:#D7262E;--red-deep:#B51D24;--red-on-ink:#FF5A5F;--cyan:#00A3DA;--cyan-deep:#008CBC;--hair:rgba(17,17,17,0.28);--display:'Big Shoulders Display','Arial Narrow',sans-serif;--text:'Archivo','Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--flip:520ms;}.ds-tab{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:0.2em;border:0;background:none;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:900;line-height:1;white-space:nowrap;text-transform:uppercase;cursor:pointer;}.ds-tab::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--tab-bg,#D7262E);clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background-color 160ms ease-out;}.ds-tab:active{translate:0 2px;}.ds-tab:focus-visible{outline:3px solid #111111;outline-offset:4px;}.ds-arrow{width:0.55em;height:0.55em;fill:currentColor;}.ds-tab-deal{--tab-bg:#D7262E;color:#FFFFFF;min-height:64px;padding:14px 32px 10px;font-size:3rem;}.ds-tab-deal:hover{--tab-bg:#B51D24;}"
+    },
+    {
+      "name": "Text button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Secondary actions such as Cash out and Keep playing.",
+      "html": "<button class=\"ds-text-btn\">Keep playing</button>",
+      "css": ".ds-text-btn{min-height:44px;padding:0;border:0;background:none;color:#111111;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.125rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;}.ds-text-btn:hover{color:#B51D24;}.ds-text-btn:focus-visible{outline:3px solid #111111;outline-offset:4px;}"
+    },
+    {
+      "name": "Wager input and chips",
+      "kind": "input",
+      "refersTo": "input-wager",
+      "description": "Numeric wager field with quick-wager chips below.",
+      "html": "<div class=\"ds-wager\"><label class=\"ds-wager-label\" for=\"ds-w\">Your wager</label><input id=\"ds-w\" class=\"ds-wager-input\" type=\"text\" inputmode=\"numeric\" value=\"25\"><div class=\"ds-quick\"><button class=\"ds-chip\">10</button><button class=\"ds-chip\">25</button><button class=\"ds-chip\">Half</button><button class=\"ds-chip\">All in</button></div></div>",
+      "css": ".ds-wager{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;color:#111111;}.ds-wager-label{display:block;margin-bottom:8px;font-weight:700;font-size:1.25rem;}.ds-wager-input{width:5ch;padding:4px 12px 0;border:2px solid #111111;border-radius:0;background:#FFFFFF;color:#111111;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:4rem;line-height:1;font-variant-numeric:tabular-nums;}.ds-wager-input:focus-visible{outline:3px solid #111111;outline-offset:-6px;}.ds-quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}.ds-chip{min-height:44px;min-width:56px;padding:4px 14px;border:2px solid #111111;border-radius:0;background:#FFFFFF;color:#111111;font:700 1rem 'Archivo','Helvetica Neue',Arial,sans-serif;cursor:pointer;}.ds-chip:hover{background:#00A3DA;}.ds-chip:focus-visible{outline:3px solid #111111;outline-offset:4px;}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Two links with a 3px bottom border; red marks the current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Play</a><a href=\"#\">How to play</a></nav>",
+      "css": ".ds-nav{display:flex;gap:32px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:1.375rem;}.ds-nav a{display:inline-flex;align-items:center;min-height:44px;color:#111111;text-decoration:none;border-bottom:3px solid transparent;}.ds-nav a[aria-current=page]{border-bottom-color:#D7262E;}.ds-nav a:hover{border-bottom-color:#111111;}.ds-nav a:focus-visible{outline:3px solid #111111;outline-offset:4px;}"
+    },
+    {
+      "name": "Slug line",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Game statistics in one ruled row; Points prints in red.",
+      "html": "<dl class=\"ds-slug\"><div><dt>Points</dt><dd class=\"ds-pts\">100</dd></div><div><dt>Wager</dt><dd>25</dd></div><div><dt>Round</dt><dd>3<small> / 10</small></dd></div><div><dt>Card</dt><dd>2<small> / 5</small></dd></div></dl>",
+      "css": ".ds-slug{display:grid;grid-template-columns:repeat(4,auto);margin:0;border-top:2px solid #111111;border-bottom:1px solid #111111;color:#111111;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;}.ds-slug div{padding:8px 24px 6px 20px;border-left:1px solid rgba(17,17,17,0.28);}.ds-slug div:first-child{border-left:0;padding-left:2px;}.ds-slug dt{font-weight:500;font-size:1.125rem;}.ds-slug dd{margin:0;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:3.5rem;line-height:0.9;font-variant-numeric:tabular-nums;white-space:nowrap;}.ds-slug small{font-size:0.55em;font-weight:700;}.ds-pts{color:#D7262E;}"
+    },
+    {
+      "name": "Playing cards",
+      "kind": "card",
+      "refersTo": "card-face",
+      "description": "5:7 cards scaled in cqi: red crosshatch back, cyan halftone back, and the reversed live card on its cyan plate.",
+      "html": "<div class=\"ds-cards\"><div class=\"ds-card\"><div class=\"ds-face ds-back-red\"><span class=\"ds-medal\">HI<br>LO</span></div></div><div class=\"ds-card\"><div class=\"ds-face ds-back-cyan\"><span class=\"ds-medal\">HI<br>LO</span></div></div><div class=\"ds-card ds-live\"><div class=\"ds-face ds-front\"><b>Q</b><svg viewBox=\"0 0 100 100\"><path d=\"M50 90C20 67 4 49 4 31 4 15 16 5 29 5c10 0 17 6 21 14 4-8 11-14 21-14 13 0 25 10 25 26 0 18-16 36-46 59Z\"/></svg></div></div></div>",
+      "css": ".ds-cards{display:grid;grid-template-columns:repeat(3,140px);gap:28px;padding:12px;}.ds-card{position:relative;aspect-ratio:5/7;container-type:inline-size;isolation:isolate;}.ds-face{position:absolute;inset:0;overflow:hidden;background:#FFFFFF;border:1px solid rgba(17,17,17,0.28);}.ds-face::after{content:'';position:absolute;inset:4.5cqi;border:1px dashed rgba(0,163,218,0.8);border-radius:7cqi;pointer-events:none;}.ds-back-red{--plate:#D7262E;}.ds-back-cyan{--plate:#00A3DA;}.ds-back-red::before,.ds-back-cyan::before{content:'';position:absolute;inset:7cqi;}.ds-back-red::before{background:repeating-linear-gradient(45deg,#D7262E 0 1.3cqi,transparent 1.3cqi 6cqi),repeating-linear-gradient(-45deg,#D7262E 0 1.3cqi,transparent 1.3cqi 6cqi);}.ds-back-cyan::before{background:radial-gradient(circle,#00A3DA 0 1.7cqi,transparent 1.9cqi) 0 0/7.6cqi 7.6cqi,radial-gradient(circle,#00A3DA 0 1.7cqi,transparent 1.9cqi) 3.8cqi 3.8cqi/7.6cqi 7.6cqi;}.ds-medal{position:absolute;left:50%;top:50%;z-index:1;width:40cqi;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;isolation:isolate;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;font-size:13cqi;line-height:0.9;text-align:center;color:#111111;}.ds-medal::before{content:'';position:absolute;inset:0;z-index:-1;background:#FFFFFF;border:2.6cqi solid var(--plate);rotate:45deg;}.ds-front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqi;}.ds-front b{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;font-size:56cqi;line-height:0.8;}.ds-front svg{width:38cqi;height:38cqi;fill:currentColor;}.ds-live::before{content:'';position:absolute;inset:0;z-index:-1;background:#00A3DA;translate:5cqi 5cqi;}.ds-live .ds-front{background:#111111;color:#FF5A5F;border-color:#111111;}.ds-live .ds-front b{color:#FFFFFF;}.ds-live .ds-front::after{border-color:rgba(255,255,255,0.55);}"
+    },
+    {
+      "name": "Leave dialog",
+      "kind": "custom",
+      "refersTo": "dialog-leave",
+      "description": "Native dialog with a 2px ink border, a Leave tab and a Keep playing text button.",
+      "html": "<div class=\"ds-dialog\"><h2>Leave the table?</h2><p>This game's points will be lost. Your best score is kept.</p><div class=\"ds-actions\"><button class=\"ds-tab ds-tab-deal\">Leave</button><button class=\"ds-text-btn\">Keep playing</button></div></div>",
+      "css": ":root{--stock:#FFFFFF;--ink:#111111;--red:#D7262E;--red-deep:#B51D24;--red-on-ink:#FF5A5F;--cyan:#00A3DA;--cyan-deep:#008CBC;--hair:rgba(17,17,17,0.28);--display:'Big Shoulders Display','Arial Narrow',sans-serif;--text:'Archivo','Helvetica Neue',Arial,sans-serif;--ease-out:cubic-bezier(0.16,1,0.3,1);--flip:520ms;}.ds-tab{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:space-between;gap:0.2em;border:0;background:none;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:900;line-height:1;white-space:nowrap;text-transform:uppercase;cursor:pointer;}.ds-tab::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--tab-bg,#D7262E);clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:background-color 160ms ease-out;}.ds-tab:active{translate:0 2px;}.ds-tab:focus-visible{outline:3px solid #111111;outline-offset:4px;}.ds-arrow{width:0.55em;height:0.55em;fill:currentColor;}.ds-dialog{width:min(32rem,calc(100% - 32px));padding:32px;border:2px solid #111111;background:#FFFFFF;color:#111111;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;}.ds-dialog h2{margin:0;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:900;font-size:3rem;line-height:0.95;}.ds-dialog p{margin:10px 0 0;}.ds-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:20px;}.ds-tab-deal{--tab-bg:#D7262E;color:#FFFFFF;min-height:64px;padding:14px 32px 10px;font-size:2.4rem;}.ds-tab-deal:hover{--tab-bg:#B51D24;}.ds-text-btn{min-height:44px;padding:0;border:0;background:none;color:#111111;font-weight:700;font-size:1.125rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;cursor:pointer;}.ds-text-btn:hover{color:#B51D24;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Uncut Press Sheet",
+    "overview": "HI | LO is a sheet of playing cards straight off the press, before anyone has cut it. White stock carries black ink and two process colours, red and cyan. Around the edge sit the marks a printer uses to check a run: registration targets, tint colour bars, a hairline trim line and crop marks. The cards sit across the middle of the sheet with dashed cyan die lines that show where the corners would be cut.\n\nEverything on the page is a printed thing. Numbers, ranks and the masthead are set in a tall condensed display face, the way a sheet would carry a big slug of type. Labels and running text are set in a plain grotesque. The buttons are die-cut tabs with a chamfered top. Depth comes from print effects such as a plate printed slightly out of register. Shadows, gradients-as-light and soft corners play no part. The game table rejects the green casino felt and the generic centred hero with one Play button.\n\nThe density is high and deliberate. A visitor sees five cards, the score, the round, the question and the two calls in one viewport on a desktop.",
+    "keyCharacteristics": [
+      "Four inks only: white stock, black ink, process red, process cyan.",
+      "Square corners everywhere except the dashed die line on each card.",
+      "Two self-hosted variable sans-serif faces with fixed roles.",
+      "Printer's furniture frames every page.",
+      "One motion: the card turn on its die line."
+    ],
+    "rules": [
+      {
+        "name": "The Four Inks Rule",
+        "body": "Use stock, ink, red and cyan and their listed shades. A new colour is a new plate on the press, and the sheet has only three.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Job Rule",
+        "body": "Red means act or score. Cyan means the second plate, the lower call and the live card. Do not swap them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Count and Call Rule",
+        "body": "Big Shoulders Display sets anything a player counts or calls: ranks, scores, wagers, tabs, headings. Archivo sets everything a player reads.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sans Only Rule",
+        "body": "Both faces are sans-serif. No serif face appears anywhere on the site.",
+        "section": "typography"
+      },
+      {
+        "name": "The Misregistration Rule",
+        "body": "When something must lift off the sheet, print a cyan plate under it at a small offset. Never use a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every colour to the eight tokens: stock, ink, red, red-deep, red-on-ink, cyan, cyan-deep and hair.",
+      "Do set ranks, scores, wagers, tabs and headings in Big Shoulders Display, and all reading text in Archivo.",
+      "Do use the die-cut tab (18px chamfer) for every primary action, red for go and cyan only for LOWER.",
+      "Do frame each new page with the press marks: registration targets, colour bars and the trim line.",
+      "Do size card internals in cqi units so a card reads at any width, with the compact face under 120px.",
+      "Do keep touch targets at 44px or more and the 3px ink focus ring on every control.",
+      "Do honour reduced motion by removing the card turn and other transitions."
+    ],
+    "donts": [
+      "Don't add box shadows, glows or soft gradients. Lift an element with a cyan offset plate.",
+      "Don't round corners on controls, cards or containers. The die line is the only curve.",
+      "Don't use a serif face, or any face outside the two self-hosted families.",
+      "Don't add green felt, casino chips or other table-game imagery.",
+      "Don't add social media links or icons.",
+      "Don't add motion beyond the card turn, the tab fill change and the FAQ chevron."
+    ]
+  }
+}

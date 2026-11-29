@@ -2,6 +2,12 @@
 
 # Testing
 
+The 2026 redesign (issue #79) changed the site. Most screenshots and manual tests below record the original design. They stay as a record of the original build.
+
+- A note below each manual test table names the tests that the redesign changed.
+- The redesign removed `index.js` and its Jest test.
+- The Jest suite now has 2 suites and 29 tests. All tests pass.
+
 ## Index
 
 1. [Code Validation](#code-validation)
@@ -17,7 +23,7 @@
         4. [404.html](#404html-1)
     3. [JavaScript](#javascript)
         1. [general.js](#generaljs)
-        2. [index.js](#indexjs)
+        2. [index.js (removed)](#indexjs)
         3. [game.js](#gamejs)
 2. [Manual Validation](#manual-validation)
     1. [index.html](#indexhtml-2)
@@ -25,11 +31,11 @@
     3. [faq.html](#faqhtml-2)
     4. [404.html](#404html-2)
     5. [general.js](#generaljs-1)
-    6. [index.js](#indexjs-1)
+    6. [index.js (removed)](#indexjs-1)
     7. [game.js](#gamejs-1)
 3. [Automated Validation](#automated-validation)
     1. [general.js](#generaljs-2)
-    2. [index.js](#indexjs-2)
+    2. [index.js (removed)](#indexjs-2)
     3. [game.js](#gamejs-2)
 4. [User Story Validation](#user-story-validation)
     1. [First Time Visitor Goals](#first-time-visitor-goals)
@@ -70,6 +76,8 @@
 
 Below are the results of HTML validation for each page, using the [W3C Markup Validation Service](https://validator.w3.org):
 
+These reports record the original design. The redesigned pages need a new validation run.
+
 #### index.html
 
 <details>
@@ -105,6 +113,8 @@ Below are the results of HTML validation for each page, using the [W3C Markup Va
 ### CSS
 
 Below are the results of CSS validation for each page, using the [W3C CSS Validation Service](https://jigsaw.w3.org/css-validator).
+
+These reports record the original design. The redesigned stylesheet needs a new validation run.
 
 #### index.html
 
@@ -142,6 +152,8 @@ Below are the results of CSS validation for each page, using the [W3C CSS Valida
 
 Below are the results of JavaScript validation for each script file, using [JSHint](https://jshint.com/).
 
+These reports record the original scripts. The redesigned `game.js` needs a new validation run.
+
 #### general.js
 
 <details>
@@ -151,6 +163,8 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 </details>
 
 #### index.js
+
+The redesign removed `index.js`. This report records the original file.
 
 <details>
 <summary>Click here to see the JavaScript validation report for index.js</summary>
@@ -181,6 +195,13 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 | Social media icon - Facebook | Click to open Facebook in a new tab  | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 | Footer link - "Dominic Francis" | Click to open dominicfrancis.co.uk in a new tab | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 
+Redesign notes for index.html:
+
+- The redesign changed the navigation. It now has two links: "Play" (index.html) and "How to play" (faq.html).
+- The redesign removed the "Play" button. The home page is now the game table, so the game.html tests below now apply to index.html.
+- The redesign removed all social media icons. Hi-Lo has no social media accounts.
+- The footer link to dominicfrancis.co.uk now opens in the same tab.
+
 ### game.html
 
 | ITEM | PROCESS | EXPECTED RESULT | ACTUAL RESULT | STATUS |
@@ -201,6 +222,20 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 | Social media icon - Facebook | Click to open Facebook in a new tab  | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 | Footer link - "Dominic Francis" | Click to open dominicfrancis.co.uk in a new tab | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 
+Redesign notes for game.html:
+
+- The game is now on index.html. game.html sends the user to index.html at once, for old links and bookmarks.
+- Navigation links: the navigation now has two links, "Play" and "How to play". For the "How to play" link, a native `<dialog>` now asks "Leave the table?". "Leave" opens the link at once, with no five second delay. "Keep playing" closes the dialog.
+- The dialog shows only when a game is in progress. It does not show before the first wager or after the game ends.
+- Wager entry: the button is now "Deal". Quick wager buttons fill in 10, 25, half of the points, or all of the points.
+- An invalid wager now shows the message "Enter a whole number from 1 to `playerPoints`."
+- The player can now call with the keyboard: H or the Up arrow for higher, L or the Down arrow for lower.
+- Round results: the redesign replaced the modal dialogs. The result now shows in the controls area of the table.
+- After a round, the player selects "Deal round n" to continue, or "Cash out" to stop. "Cash out" shows the final points on the table and does not change the page.
+- Penultimate round: the button to continue says "Deal the last round". No dialog shows.
+- Final round: the table shows the final points and the best score, with a "Play again" button.
+- The redesign removed all social media icons.
+
 ### faq.html
 
 | ITEM | PROCESS | EXPECTED RESULT | ACTUAL RESULT | STATUS |
@@ -217,6 +252,14 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 | Social media icon - Facebook | Click to open Facebook in a new tab  | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 | Footer link - "Dominic Francis" | Click to open dominicfrancis.co.uk in a new tab | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 
+Redesign notes for faq.html:
+
+- The page is now "How to play". The navigation has two links: "Play" and "How to play".
+- The redesign replaced the accordion with eight numbered rules and five questions in `<details>` elements.
+- The Aces answer now says that Aces are high or low at random in each round. The original text said "each game", which did not agree with the code.
+- A "Play your cards right" button at the bottom of the page opens the game table.
+- The redesign removed all social media icons.
+
 ### 404.html
 
 | ITEM | PROCESS | EXPECTED RESULT | ACTUAL RESULT | STATUS |
@@ -231,6 +274,14 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 | Social media icon - Facebook | Click to open Facebook in a new tab  | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 | Footer link - "Dominic Francis" | Click to open dominicfrancis.co.uk in a new tab | The link opens in a new tab  | The link opens in a new tab | WORKS AS EXPECTED |
 
+Redesign notes for 404.html:
+
+- The navigation now has two links: "Play" and "How to play".
+- The redesign replaced the text link to the FAQ with a "Deal me back in" button. It opens the game table.
+- The redesign removed the automatic redirect after 15 seconds. A timed redirect does not agree with WCAG 2.2.1 (Timing Adjustable).
+- The redesign replaced the stock photo with a drawn misprint card.
+- The redesign removed all social media icons.
+
 ### general.js
 
 | ITEM | PROCESS | EXPECTED RESULT | ACTUAL RESULT | STATUS |
@@ -242,6 +293,8 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 | ITEM | PROCESS | EXPECTED RESULT | ACTUAL RESULT | STATUS |
 | --- | --- | --- | --- | --- |
 | Function `startGame()` | Start the game when 'PLAY' is clicked | User is taken to game.html and a new game begins | User is taken to game.html and a new game begins | WORKS AS EXPECTED |
+
+Redesign note: the redesign removed `index.js` and the "Play" button. The game starts when index.html opens.
 
 ### game.js
 
@@ -273,9 +326,22 @@ Below are the results of JavaScript validation for each script file, using [JSHi
 | Function `noPoints()` | End the game if the player has exhausted their points | A modal dialog is displayed informing the player they have no points remaining, and asking what they wish to do next | A modal dialog is displayed informing the player they have no points remaining, and asking what they wish to do next | WORKS AS EXPECTED |
 | Function `leaveGame()` | Display a modal dialog asking the player if they want to abandon the game | A modal dialog is displayed and player chooses next step; if they want to leave, their final score is displayed and they are redirected to index.html after five seconds; if not, they remain on the same page | A modal dialog is displayed and player chooses next step; if they want to leave, their final score is displayed and they are redirected to index.html after five seconds; if not, they remain on the same page | WORKS AS EXPECTED |
 
+Redesign notes for game.js:
+
+- The redesign removed these functions:
+    - `displayPoints()`, `displayAces()`, `displayRound()`, `displayWager()` and `displayCard()`. `displayStats()` now updates the game status line.
+    - `createModal()`, `displayModal()` and `deleteModal()`. `showResult()` now shows each result in the controls area.
+- `finalRound()` now deals the last round. It does not show a dialog.
+- `leaveGame()` now only opens the given address. `confirmLeave()` opens the "Leave the table?" dialog.
+- `displayScore()` now shows the final points on the table after "Cash out". It does not change the page.
+- `drawCards()` and `flipCard()` now use `faceMarkup()`, which draws each card face from its API card code. The site does not use the card images of the API.
+- New functions: `quickWager()` fills in a quick wager, and `handleKeys()` reads the H, L, Up and Down keys.
+
 ## Automated Validation
 
-I've done one test for each of the three JavaScript files (general.js, index.js, and game,js) as, unfortunately, I ran out of time to do any more.
+I originally did one test for each of the three JavaScript files (general.js, index.js, and game,js) as, unfortunately, I ran out of time to do any more.
+
+The suite now has 2 suites and 29 tests: 1 test for general.js and 28 tests for game.js. The redesign removed index.js, so its test is gone. Run the tests with `npm test`.
 
 A bare `module.exports` command at the end of each JavaScript file, which is what Jest needs in order to import the functions, causes an `Uncaught ReferenceError: module is not defined` in the browser. This is because it is Node.js-specific and part of the CommonJS module system, whereas the browser uses the ES6 module system. I originally worked around this by adding the export lines before a test run and deleting them afterwards. The export is now wrapped in a `typeof module` guard instead, so the browser skips the block entirely and the tests can be run at any time with `npm test`. This doesn't affect the functioning of the website in any way.
 
@@ -313,6 +379,8 @@ describe('updating the copyright year', () => {
 ```
 
 ### index.js
+
+Removed in the redesign. The redesign removed `index.js` and `index.test.js`, because the "Play" button no longer exists. This record shows the original test.
 
 Export command for Jest testing (guarded, so it is skipped in the browser)
 
@@ -379,7 +447,9 @@ if (typeof module !== "undefined") {
     roundIsWon,
     nextGameState,
     resolveHighScore,
-    cardsObject
+    cardsObject,
+    cardName,
+    faceMarkup
   };
 }
 ```
@@ -595,7 +665,9 @@ describe('resolving the high score', () => {
 });
 ```
 
-All 30 tests passed successfully.
+All 29 tests in 2 suites pass.
+
+The screenshot below shows an earlier run, from before the redesign removed the index.js test. It needs a new capture.
 
 ![Automated test results](documentation/validation/automated/automated-validation-results.webp)
 
@@ -615,6 +687,8 @@ All 30 tests passed successfully.
 | --- | --- | --- | --- | --- |
 | Home page | Scroll down to the text box | View information about the website | View information about the website | WORKS AS EXPECTED |
 
+Redesign note: the redesign removed the text box from the home page. The home page is now the game table, and the question line tells the player what to do.
+
 “How do you play the game?”, “What are the rules of the game?”, and "What can I win?"
 
 <details>
@@ -626,6 +700,8 @@ All 30 tests passed successfully.
 | ITEM | PROCESS | EXPECTED RESULT | ACTUAL RESULT | STATUS |
 | --- | --- | --- | --- | --- |
 | FAQ page | Navigate to the FAQ page using the navigation link at the top of each page, and scroll down to the FAQ accordion | View information about the game and how to play it | View information about the game and how to play it | WORKS AS EXPECTED |
+
+Redesign note: the navigation link is now "How to play". The page shows eight rules and five questions in `<details>` elements, in place of the accordion.
 
 ### Returning Visitor Goals
 
@@ -641,6 +717,8 @@ All 30 tests passed successfully.
 | --- | --- | --- | --- | --- |
 | Game page | Complete a game of 10 rounds of five cards | Modal dialog displays current game score, and highest previous score | Modal dialog displays current game score, and highest previous score | WORKS AS EXPECTED |
 
+Redesign note: the result now shows in the controls area of the table, in place of the modal dialog. The "Best" cell in the game status line also shows the best score at all times.
+
 ### Frequent Visitor Goals
 
 “I would like to play the game on my mobile device, while travelling”
@@ -655,7 +733,11 @@ All 30 tests passed successfully.
 | --- | --- | --- | --- | --- |
 | Game page | Navigate to the game page on a mobile device | The game adapts to the screen size and can still be played | The game adapts to the screen size and can still be played | WORKS AS EXPECTED | 
 
+Redesign note: the game is now on the home page (index.html).
+
 ## User Personas
+
+The redesign replaced Bootstrap with hand-written CSS and media queries. The acceptance criteria below still apply.
 
 ### User 1
 
@@ -687,6 +769,8 @@ All 30 tests passed successfully.
 ## Browser Compatibility
 
 The following browsers have been used to test the website (screenshots taken from a Windows desktop setup for a clearer view - there is no Windows version of Safari):
+
+These screenshots show the original design.
 
 ### Google Chrome
 
@@ -734,6 +818,8 @@ Unfixed bug 76 (below) relates to this screenshot.
 
 Accessibility was tested on all pages with the [Wave Accessibility Evaluation Tool (WAVE)](https://wave.webaim.org):
 
+These reports record the original design. The redesigned pages need a new WAVE run.
+
 #### index.html
 
 <details>
@@ -762,6 +848,8 @@ Accessibility was tested on all pages with the [Wave Accessibility Evaluation To
 
 The error is caused by the auto-redirect on this page, which is a design feature. The alert is for a possible redundant tag, linking to faq.html, which is also part of the intended design:
 
+Redesign note: the redesign removed the auto-redirect and the link to faq.html, so this error and this alert no longer apply.
+
 <details>
 <summary>Click here to see the accessibility report for 404.html</summary>
 
@@ -771,6 +859,8 @@ The error is caused by the auto-redirect on this page, which is a design feature
 ## Responsiveness
 
 Pages were tested for responsiveness on mobile (Apple iPhone 6s Plus/7 Plus - 414px x 736px), tablet (Amazon Kindle Fire - 768px 1024px), and desktop (24" - 1920px x 1200px), using the [Responsive Web Design Checker](https://responsivedesignchecker.com/). On the game.html page, the playing cards are not appearing as the Responsive Web Design Checker is not pulling them from the API (although they appear as expected in all browsers tested).
+
+These reports record the original design. The redesigned pages need a new responsiveness check. The redesign draws the card faces in code, so the cards no longer depend on images from the API.
 
 ### index.html
 
@@ -880,6 +970,8 @@ Pages were tested for responsiveness on mobile (Apple iPhone 6s Plus/7 Plus - 41
 
 Mobile and desktop page performance was assessed using the [Google Lighthouse](https://developer.chrome.com/docs/lighthouse/):
 
+These reports record the original design. The redesigned pages need a new Lighthouse run.
+
 ### index.html
 
 #### Mobile
@@ -937,6 +1029,8 @@ Mobile and desktop page performance was assessed using the [Google Lighthouse](h
 ### 404.html
 
 As the site design requires an automatic redirect on this page, it results in a slightly lower accessibility score for both metrics.
+
+Redesign note: the redesign removed the automatic redirect.
 
 #### Mobile
 
@@ -1099,6 +1193,8 @@ The fixed bugs listed here are numbered to match the cases logged in the GitGub 
 ## Unfixed Bugs
 
 The unfixed bugs listed here are numbered to match the cases logged in the GitGub repository project (they do not follow a set sequential order). Despite best efforts, I was unable to fix them.
+
+Redesign note: the redesign removed the code of both bugs. The background image of bug 74 and the 'PLAY' button of bug 76 no longer exist.
 
 ### Bug 74
 

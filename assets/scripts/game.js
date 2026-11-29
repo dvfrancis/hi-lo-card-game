@@ -55,73 +55,54 @@ let cardsObject = {
   cardKS: 13,
 };
 
-const cards = [
-  document.getElementById("player-card"),
-  document.getElementById("card-1"),
-  document.getElementById("card-2"),
-  document.getElementById("card-3"),
-  document.getElementById("card-4"),
-];
+// Game constants
+const ROUNDS_PER_GAME = 10;
+const API = "https://www.deckofcardsapi.com/api/deck";
+const FLIP_MS = 520;
 
-let modalTemplate = `
-<div class="modal fade" id="bootstrap-modal" tabindex="-1" role="dialog" aria-labelledby="BootstrapModalDialog">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="modal-title"></h5>   
-      </div>
-      <div class="modal-body" id="modal-text"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="modal-btn-2"></button>
-        <button type="button" class="btn btn-primary" id="modal-btn-1"></button>
-      </div>
-    </div>
-  </div>
-</div>`;
+// Names used in prompts and in the accessible label of each card
+const RANK_NAMES = {
+  A: "Ace", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven",
+  8: "Eight", 9: "Nine", 0: "Ten", J: "Jack", Q: "Queen", K: "King",
+};
+const SUIT_NAMES = { H: "Hearts", D: "Diamonds", S: "Spades", C: "Clubs" };
 
-let deckUrl = ""; // Current API deck_id used to complete the drawCards function fetch URL
-let dealtCards = "";
-let cardsDrawn = false;
+// Pip positions (x%, y%) inside the pip field of each number card
+const PIP_LAYOUTS = {
+  2: [[50, 0], [50, 100]],
+  3: [[50, 0], [50, 50], [50, 100]],
+  4: [[0, 0], [100, 0], [0, 100], [100, 100]],
+  5: [[0, 0], [100, 0], [50, 50], [0, 100], [100, 100]],
+  6: [[0, 0], [100, 0], [0, 50], [100, 50], [0, 100], [100, 100]],
+  7: [[0, 0], [100, 0], [50, 25], [0, 50], [100, 50], [0, 100], [100, 100]],
+  8: [[0, 0], [100, 0], [50, 25], [0, 50], [100, 50], [50, 75], [0, 100], [100, 100]],
+  9: [[0, 0], [100, 0], [0, 33.3], [100, 33.3], [50, 50], [0, 66.7], [100, 66.7], [0, 100], [100, 100]],
+  0: [[0, 0], [100, 0], [50, 16.7], [0, 33.3], [100, 33.3], [0, 66.7], [100, 66.7], [50, 83.3], [0, 100], [100, 100]],
+};
+
+// Game state
+let deckUrl = ""; // Current API deck_id
+let dealtCards = null;
 let currentCardIndex = 0;
-let currentCardCount = 0;
-let totalCards = 0;
 let playerPoints = 100;
 let highScore = 0;
 let playerWager = 0;
-let errorMessage = "";
-let bsTitle = document.getElementById("modal-title");
-let bsText = document.getElementById("modal-text");
-let bsBtn1 = document.getElementById("modal-btn-1");
-let bsBtn2 = document.getElementById("modal-btn-2");
-let messageModal = document.getElementById("bootstrap-modal");
-const wagerInfo = document.getElementById("wager");
-const pointsInfo = document.getElementById("points-info");
-const cardInfo = document.getElementById("card-info");
-const roundInfo = document.getElementById("round-info");
-const acesInfo = document.getElementById("aces-info");
-const changeMsg = document.getElementById("game-messages");
 let acesValue = "";
 let roundCount = 0;
 let hiLoChoice = "";
 let correctGuesses = 0;
 let gameEnded = false;
-let gameStatus = "";
-let linkElement = "";
+let busy = false;
 
-/**
- * Display player's points
- */
-function displayPoints() {
-  pointsInfo.innerHTML = `${playerPoints}`;
-}
+// Page elements, found once by initTable()
+let ui = {};
 
 /**
  * Decide whether Aces are high or low
- * and send value to amendCardArray
+ * and send value to amendCardsObject
  */
 function decideAces() {
-  let acesBool = Math.random() < 0.5;
-  let acesResult = acesBool ? "HIGH" : "LOW";
+  const acesResult = Math.random() < 0.5 ? "HIGH" : "LOW";
   acesValue = acesResult;
   amendCardsObject(acesResult);
 }
@@ -146,224 +127,11 @@ function amendCardsObject(result) {
 }
 
 /**
- * Display whether Aces High or Low
- */
-function displayAces() {
-  acesInfo.innerHTML = `${acesValue}`;
-}
-
-/**
- * Create Bootstrap modal
- */
-function createModal() {
-  document.body.insertAdjacentHTML("beforeend", modalTemplate);
-  messageModal = document.getElementById("bootstrap-modal");
-}
-
-/**
- * Display Bootstrap modal
- */
-function displayModal() {
-  if (messageModal) {
-    messageModal.style.display = "block";
-    messageModal.classList.add("show");
-  } else {
-    console.error("Modal element not found");
-  }
-}
-
-/**
- * Delete Bootstrap modal
- */
-function deleteModal() {
-  if (messageModal) {
-    messageModal.remove();
-  } else {
-    console.error("Modal element not found");
-  }
-}
-
-/**
- * Shuffle the deck of cards
- *(via API call to https: //www.deckofcardsapi.com)
- */
-async function shuffleCards() {
-  try {
-    const shuffleReply = await fetch(
-      "https://www.deckofcardsapi.com/api/deck/new/shuffle/"
-    );
-    if (!shuffleReply.ok) {
-      throw new Error(shuffleReply.statusText);
-    }
-    const cardDeck = await shuffleReply.json();
-    playerPoints = 100;
-    roundCount = 0;
-    totalCards = 0;
-    currentCardCount = 0;
-    displayPoints();
-    deckUrl = cardDeck.deck_id;
-    drawCards();
-  } catch (error) {
-    console.error('Fetch error:', error);
-  }
-}
-
-/**
- * Draw cards from the shuffled deck
- *  and display the player's card
- * (via API call to https: //www.deckofcardsapi.com)
- */
-async function drawCards() {
-  try {
-    if (cardsDrawn) {
-      return;
-    } // Additional check to ensure that the drawCards function is not called multiple times
-    cardsDrawn = true;
-    const drawReply = await fetch(
-      `https://www.deckofcardsapi.com/api/deck/${deckUrl}/draw/?count=5`
-    );
-    if (!drawReply.ok) {
-      throw new Error(drawReply.statusText);
-    }
-    dealtCards = await drawReply.json();
-    initialView();
-    displayWager();
-    cards[0].innerHTML = `<img id="player-card" src="${dealtCards.cards[0].images.png}" alt="The player's card">`;
-    // Reset values before round
-    currentCardIndex = 0;
-    correctGuesses = 0;
-    playerWager = 0;
-    roundCount++;
-    currentCardIndex++;
-    totalCards++;
-    currentCardCount += 5;
-    decideAces();
-    displayAces();
-    displayRound();
-    displayCard();
-    getWager();
-  } catch (error) {
-    console.error('Fetch error:', error);
-  }
-}
-
-/**
- * Display current round
- */
-function displayRound() {
-  roundInfo.innerHTML = `${roundCount}`;
-}
-
-/**
- * Display initial card view
- */
-function initialView() {
-  cards[0].innerHTML = `<img id="player-card" src="https://www.deckofcardsapi.com/static/img/back.png" alt="The player's first card">`;
-  cards[1].innerHTML = `<img id="card-1" src="https://www.deckofcardsapi.com/static/img/back.png" alt="The back of a playing card">`;
-  cards[2].innerHTML = `<img id="card-2" src="https://www.deckofcardsapi.com/static/img/back.png" alt="The back of a playing card">`;
-  cards[3].innerHTML = `<img id="card-3" src="https://www.deckofcardsapi.com/static/img/back.png" alt="The back of a playing card">`;
-  cards[4].innerHTML = `<img id="card-4" src="https://www.deckofcardsapi.com/static/img/back.png" alt="The back of a playing card">`;
-}
-
-/**
- * Get player's wager for the current round
- */
-function getWager() {
-  changeMsg.innerHTML = `<div>
-    <label for="wager-amount" id="wager-amount-label" class="p-3">Please place your wager</label>
-    <br>
-    <input type="number" id="wager-amount" class="mb-3" min="1" max="${playerPoints}" required>
-    <button id="wager-submit" class="mb-3" aria-label="Submit Wager">OK</button>
-    <span id="error-message"></span>
-  </div>`;
-  displayWager();
-  const wagerSubmit = document.getElementById("wager-submit");
-  document.getElementById("wager-amount").focus();
-  wagerSubmit.removeEventListener("click", handleWagerSubmit);
-  wagerSubmit.addEventListener("click", handleWagerSubmit);
-}
-
-/**
  * Decide whether a wager is allowed.
  * It must be a number from 1 to the player's points
  */
 function isValidWager(wagerAmount, points) {
   return !isNaN(wagerAmount) && wagerAmount >= 1 && wagerAmount <= points;
-}
-
-/**
- * Handle Wager Submissions
- */
-function handleWagerSubmit() {
-  const wagerAmount = +document.getElementById("wager-amount").value;
-  errorMessage = document.getElementById("error-message");
-  if (!isValidWager(wagerAmount, playerPoints)) {
-    errorMessage.innerHTML = `<p id="wager-msg">Your wager must be a number between 1 and ${playerPoints}. Please try again.</p>`;
-    document.getElementById("wager-amount").value = "";
-    playerWager = 0;
-    displayCard();
-    displayWager();
-  } else {
-    playerWager = wagerAmount;
-    displayCard();
-    displayWager();
-    playerChoice();
-  }
-}
-
-/**
- * Display player's wager
- */
-function displayWager() {
-  setTimeout(() => {
-    errorMessage.innerHTML = ``;
-  }, 2000);
-  wagerInfo.innerHTML = `${playerWager}`;
-}
-
-/**
- * Get higher or lower choice from the player
- */
-function playerChoice() {
-  changeMsg.innerHTML = `
-  <div>
-  <p class="choice-text p-3">Is the next card HIGHER or LOWER than your card?</p>
-  <button type="button" id="higher-button" class="mb-3">HIGH</button>
-  <button type="button" id="lower-button" class="mb-3">LOW</button>
-  </div>
-  `;
-  const highBtn = document.getElementById("higher-button");
-  const lowBtn = document.getElementById("lower-button");
-  highBtn.addEventListener("click", function () {
-    hiLoChoice = "Higher";
-    flipCard(currentCardIndex);
-  });
-  lowBtn.addEventListener("click", function () {
-    hiLoChoice = "Lower";
-    flipCard(currentCardIndex);
-  });
-}
-
-/**
- * Sequentially reveal all cards
- * in the dealtCards array
- */
-function flipCard(cardIndex) {
-  cards[cardIndex].innerHTML = `
-    <img id="card-${currentCardIndex}" src="${dealtCards.cards[cardIndex].images.png}" alt="The next game card">
-    `;
-  calculateOutcome();
-  currentCardIndex++;
-  totalCards += 1;
-  displayCard();
-  playerChoice();
-}
-
-/**
- * Display current card's position in the pack
- */
-function displayCard() {
-  cardInfo.innerHTML = `${totalCards}`;
 }
 
 /**
@@ -394,73 +162,6 @@ function roundIsWon(correct) {
 }
 
 /**
- * Calculate whether player choices
- * were correct or incorrect
- */
-function calculateOutcome() {
-  let prevCard = cardsObject["card" + dealtCards.cards[currentCardIndex - 1].code];
-  let currCard = cardsObject["card" + dealtCards.cards[currentCardIndex].code];
-  const verdict = judgeGuess(prevCard, currCard, hiLoChoice);
-  if (verdict === "correct") {
-    correctGuesses += 1;
-    if (roundIsWon(correctGuesses)) {
-      playerPoints += playerWager;
-      displayPoints();
-      gameStatus = "win";
-      continueGame(gameStatus);
-    } else {
-      playerChoice();
-    }
-  } else if (verdict === "draw") {
-    totalCards += (currentCardCount - totalCards) - 1;
-    gameStatus = "draw";
-    continueGame(gameStatus);
-  } else {
-    totalCards += (currentCardCount - totalCards) - 1;
-    playerPoints -= playerWager;
-    displayPoints();
-    gameStatus = "lose";
-    continueGame(gameStatus);
-  }
-}
-
-/**
- * Ask player if they wish to
- * continue playing the game
- */
-function continueGame(status) {
-  if (roundCount === 10) {
-    gameEnded = true;
-    decideGameState();
-    return;
-  }
-  const modalStatus = ["win", "lose", "draw"];
-  const modalTitles = ["YOU WON THE ROUND!", "YOU LOST THE ROUND!", "IT'S A DRAW!"];
-  const modalBtns = ["YES", "NO"];
-  if (modalStatus.includes(status)) {
-    createModal();
-    bsTitle = document.getElementById("modal-title");
-    bsText = document.getElementById("modal-text");
-    bsBtn1 = document.getElementById("modal-btn-1");
-    bsBtn2 = document.getElementById("modal-btn-2");
-    const statusIndex = modalStatus.indexOf(status);
-    bsTitle.innerText = modalTitles[statusIndex];
-    bsText.innerText = "Continue to the next round?";
-    bsBtn1.innerText = modalBtns[0];
-    bsBtn2.innerText = modalBtns[1];
-    bsBtn1.addEventListener("click", decideGameState);
-    bsBtn2.addEventListener("click", function () {
-      displayScore();
-      setTimeout(() => {
-        leaveGame("index.html");
-      }, 5000);
-
-    });
-    displayModal();
-  }
-}
-
-/**
  * Name the next action for the current game state.
  * Returns "gameOver", "drawCards", "finalRound",
  * "noPoints", or "none" when nothing is due
@@ -482,24 +183,6 @@ function nextGameState(ended, remaining, points) {
 }
 
 /**
- * Determine game state to decide next action
- */
-function decideGameState() {
-  deleteModal();
-  cardsDrawn = false; // Set cardsDrawn to false to allow new deck to be drawn
-  const next = nextGameState(gameEnded, dealtCards.remaining, playerPoints);
-  if (next === "gameOver") {
-    gameOver();
-  } else if (next === "drawCards") {
-    drawCards();
-  } else if (next === "finalRound") {
-    finalRound();
-  } else if (next === "noPoints") {
-    noPoints();
-  }
-}
-
-/**
  * Work out the high score after a finished game.
  * Reports the score to show and whether it beat the stored one
  */
@@ -513,146 +196,516 @@ function resolveHighScore(storedScore, points) {
 }
 
 /**
- * Display final points at the end of the game
+ * Read and write the stored high score.
+ * Storage can be blocked, so both calls fail quietly
  */
-function gameOver() {
-  const scoreResult = resolveHighScore(localStorage.getItem("high-score"), playerPoints);
-  highScore = scoreResult.highScore;
-  if (scoreResult.improved) {
-    localStorage.setItem("high-score", playerPoints);
+function readHighScore() {
+  try {
+    return localStorage.getItem("high-score");
+  } catch (error) {
+    return null;
   }
-  gameEnded = true;
-  deleteModal();
-  createModal();
-  bsTitle = document.getElementById("modal-title");
-  bsText = document.getElementById("modal-text");
-  bsBtn1 = document.getElementById("modal-btn-1");
-  bsBtn2 = document.getElementById("modal-btn-2");
-  bsBtn1.innerText = "Yes";
-  bsBtn2.innerText = "No";
-  bsTitle.innerHTML = `CONGRATULATIONS!<br>YOU FINISHED THE GAME`;
-  bsText.innerHTML = `<p>Your score was ${playerPoints} points</p><p>Your highest score so far has been ${highScore} points</p><p>Play again?</p>`;
-  bsBtn1.addEventListener("click", function () {
-    deleteModal();
-    shuffleCards();
-  });
-  bsBtn2.addEventListener("click", function () {
-    leaveGame("index.html");
-  });
-  displayModal();
+}
+
+function writeHighScore(points) {
+  try {
+    localStorage.setItem("high-score", points);
+  } catch (error) {
+    // The score still shows for this visit
+  }
 }
 
 /**
- * Display player's most recent score
+ * Name a card from its API code, for example "QS" is "Queen of Spades"
+ */
+function cardName(code) {
+  return `${RANK_NAMES[code[0]]} of ${SUIT_NAMES[code[1]]}`;
+}
+
+/**
+ * Build the markup of one printed card face from its API code
+ */
+function faceMarkup(code) {
+  const rank = code[0];
+  const suit = code[1];
+  const label = rank === "0" ? "10" : rank;
+  const suitUse = `<svg class="suit" aria-hidden="true"><use href="#suit-${suit}"/></svg>`;
+  const index = `<span class="idx"><b>${label}</b>${suitUse}</span>`;
+  let body;
+  if (rank === "J" || rank === "Q" || rank === "K") {
+    body = `<span class="court"><b>${label}</b>${suitUse}</span>`;
+  } else if (rank === "A") {
+    body = `<span class="ace">${suitUse}</span>`;
+  } else {
+    const pips = PIP_LAYOUTS[rank].map(([x, y]) =>
+      `<span class="pip${y > 50 ? " pip-flip" : ""}" style="--x:${x};--y:${y}">${suitUse}</span>`
+    ).join("");
+    body = `<span class="pips">${pips}</span>`;
+  }
+  const compact = `<span class="compact"><b>${label}</b>${suitUse}</span>`;
+  return `${index}${body}${index.replace('class="idx"', 'class="idx idx-flip"')}${compact}`;
+}
+
+/**
+ * Show one control panel and hide the others
+ */
+function showPanel(name) {
+  ["loading", "wager", "call", "result"].forEach(panel => {
+    ui.panels[panel].hidden = panel !== name;
+  });
+  document.body.dataset.state = name;
+}
+
+/**
+ * Print a new value into a stat, with a short ink settle when it changes
+ */
+function inkSettle(element, value) {
+  if (element.textContent === String(value)) {
+    return;
+  }
+  element.textContent = value;
+  element.classList.remove("ink-settle");
+  void element.offsetWidth; // Restart the animation
+  element.classList.add("ink-settle");
+}
+
+/**
+ * Refresh the slug line of game statistics
+ */
+function displayStats() {
+  inkSettle(ui.points, playerPoints);
+  inkSettle(ui.wager, playerWager);
+  ui.round.textContent = roundCount;
+  ui.card.textContent = dealtCards ? currentCardIndex + 1 : 0;
+  ui.best.textContent = highScore;
+  ui.aces.textContent = acesValue;
+  ui.acesChip.hidden = !acesValue;
+}
+
+/**
+ * Set the caption, label and highlight of every card slot
+ */
+function markSlots() {
+  ui.slots.forEach((slot, index) => {
+    const isUp = index <= currentCardIndex;
+    const state = document.body.dataset.state;
+    const isNext = index === currentCardIndex + 1 && (state === "call" || state === "wager");
+    let caption = "Face down";
+    if (index === 0) {
+      caption = "Your card";
+    } else if (isUp) {
+      caption = "Turned";
+    }
+    if (isNext) {
+      caption = "Next";
+    }
+    slot.querySelector(".cap-text").textContent = caption;
+    slot.classList.toggle("is-live", index === currentCardIndex);
+    slot.classList.toggle("is-next", isNext && state === "call");
+    slot.classList.toggle("is-down", !isUp && !isNext);
+    slot.setAttribute("aria-label", isUp && dealtCards
+      ? `Card ${index + 1}: ${cardName(dealtCards.cards[index].code)}`
+      : `Card ${index + 1}: face down`);
+  });
+}
+
+/**
+ * Turn every card face down without animation, ready for a new round
+ */
+function initialView() {
+  ui.slots.forEach(slot => {
+    const card = slot.querySelector(".card");
+    card.classList.add("no-anim");
+    card.classList.remove("is-up");
+  });
+  void ui.slots[0].offsetWidth; // Apply the face-down state before animation returns
+  ui.slots.forEach(slot => slot.querySelector(".card").classList.remove("no-anim"));
+}
+
+/**
+ * Turn a card face up on its die line
+ */
+function flipCard(cardIndex) {
+  const slot = ui.slots[cardIndex];
+  slot.querySelector(".front").innerHTML = faceMarkup(dealtCards.cards[cardIndex].code);
+  slot.querySelector(".front").classList.toggle("ink-red", /[HD]$/.test(dealtCards.cards[cardIndex].code));
+  slot.querySelector(".card").classList.add("is-up");
+}
+
+/**
+ * Show a short message in place of the game controls
+ */
+function showResult(title, text, primaryLabel, onPrimary, secondaryLabel, onSecondary) {
+  ui.resultTitle.textContent = title;
+  ui.resultText.textContent = text;
+  ui.resultPrimary.textContent = primaryLabel;
+  ui.resultPrimary.onclick = onPrimary;
+  ui.resultSecondary.hidden = !secondaryLabel;
+  ui.resultSecondary.textContent = secondaryLabel || "";
+  ui.resultSecondary.onclick = onSecondary || null;
+  showPanel("result");
+  markSlots();
+  ui.resultPrimary.focus({ preventScroll: true });
+}
+
+/**
+ * Report a failed request to the Deck of Cards API
+ */
+function connectionError(retry) {
+  ui.prompt.textContent = "The dealer can't reach the deck";
+  showResult(
+    "No cards came back",
+    "Check your connection, then try again.",
+    "Try again",
+    retry
+  );
+}
+
+/**
+ * Shuffle a new deck and start a new game
+ * (via API call to https://www.deckofcardsapi.com)
+ */
+async function shuffleCards() {
+  showPanel("loading");
+  ui.prompt.textContent = "Shuffling the deck";
+  try {
+    const shuffleReply = await fetch(`${API}/new/shuffle/`);
+    if (!shuffleReply.ok) {
+      throw new Error(shuffleReply.statusText);
+    }
+    const cardDeck = await shuffleReply.json();
+    deckUrl = cardDeck.deck_id;
+    playerPoints = 100;
+    playerWager = 0;
+    roundCount = 0;
+    gameEnded = false;
+    dealtCards = null;
+    acesValue = "";
+    displayStats();
+    drawCards();
+  } catch (error) {
+    console.error("Fetch error:", error);
+    connectionError(shuffleCards);
+  }
+}
+
+/**
+ * Draw five cards for the next round and turn the player's card
+ * (via API call to https://www.deckofcardsapi.com)
+ */
+async function drawCards(lastRound) {
+  showPanel("loading");
+  ui.prompt.textContent = "Dealing the next round";
+  try {
+    const drawReply = await fetch(`${API}/${deckUrl}/draw/?count=5`);
+    if (!drawReply.ok) {
+      throw new Error(drawReply.statusText);
+    }
+    dealtCards = await drawReply.json();
+    initialView();
+    currentCardIndex = 0;
+    correctGuesses = 0;
+    playerWager = 0;
+    roundCount++;
+    decideAces();
+    displayStats();
+    flipCard(0);
+    getWager(lastRound);
+  } catch (error) {
+    console.error("Fetch error:", error);
+    connectionError(() => drawCards(lastRound));
+  }
+}
+
+/**
+ * Ask for the wager on the player's card
+ */
+function getWager(lastRound) {
+  const opener = lastRound ? "Last round of the deck." : `Round ${roundCount}.`;
+  ui.prompt.innerHTML = `${opener} Place your wager on the <em>${cardName(dealtCards.cards[0].code)}</em>.`;
+  ui.wagerInput.max = playerPoints;
+  ui.wagerMax.textContent = playerPoints;
+  ui.wagerInput.value = "";
+  ui.wagerError.textContent = "";
+  ui.wagerInput.removeAttribute("aria-invalid");
+  showPanel("wager");
+  markSlots();
+  ui.wagerInput.focus({ preventScroll: true });
+}
+
+/**
+ * Handle Wager Submissions
+ */
+function handleWagerSubmit(event) {
+  event.preventDefault();
+  const wagerAmount = +ui.wagerInput.value;
+  if (ui.wagerInput.value === "" || !isValidWager(wagerAmount, playerPoints) || !Number.isInteger(wagerAmount)) {
+    ui.wagerError.textContent = `Enter a whole number from 1 to ${playerPoints}.`;
+    ui.wagerInput.setAttribute("aria-invalid", "true");
+    ui.wagerInput.focus({ preventScroll: true });
+    return;
+  }
+  playerWager = wagerAmount;
+  displayStats();
+  playerChoice();
+}
+
+/**
+ * Fill the wager box from a quick wager button
+ */
+function quickWager(event) {
+  const choice = event.currentTarget.dataset.wager;
+  let amount = +choice;
+  if (choice === "half") {
+    amount = Math.max(1, Math.floor(playerPoints / 2));
+  } else if (choice === "all") {
+    amount = playerPoints;
+  }
+  ui.wagerInput.value = Math.min(amount, playerPoints);
+  ui.wagerError.textContent = "";
+  ui.wagerInput.removeAttribute("aria-invalid");
+  ui.wagerSubmit.focus({ preventScroll: true });
+}
+
+/**
+ * Ask whether the next card is higher or lower
+ */
+function playerChoice() {
+  const current = dealtCards.cards[currentCardIndex].code;
+  ui.prompt.innerHTML = `Is card ${currentCardIndex + 2} higher or lower than the <em>${cardName(current)}</em>?`;
+  showPanel("call");
+  markSlots();
+  displayStats();
+  ui.higherBtn.focus({ preventScroll: true });
+}
+
+/**
+ * Turn the next card for the player's call, then judge it
+ */
+function makeCall(choice) {
+  if (busy || document.body.dataset.state !== "call") {
+    return;
+  }
+  busy = true;
+  hiLoChoice = choice;
+  flipCard(currentCardIndex + 1);
+  const wait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : FLIP_MS;
+  setTimeout(() => {
+    busy = false;
+    calculateOutcome();
+  }, wait);
+}
+
+/**
+ * Calculate whether the player's call was correct
+ */
+function calculateOutcome() {
+  const prevCard = cardsObject["card" + dealtCards.cards[currentCardIndex].code];
+  const currCard = cardsObject["card" + dealtCards.cards[currentCardIndex + 1].code];
+  const turned = cardName(dealtCards.cards[currentCardIndex + 1].code);
+  currentCardIndex++;
+  const verdict = judgeGuess(prevCard, currCard, hiLoChoice);
+  if (verdict === "correct") {
+    correctGuesses += 1;
+    if (roundIsWon(correctGuesses)) {
+      playerPoints += playerWager;
+      continueGame("win", turned);
+    } else {
+      playerChoice();
+    }
+  } else if (verdict === "draw") {
+    continueGame("draw", turned);
+  } else {
+    playerPoints -= playerWager;
+    continueGame("lose", turned);
+  }
+}
+
+/**
+ * Report the end of a round and offer the next one
+ */
+function continueGame(status, turned) {
+  displayStats();
+  if (roundCount === ROUNDS_PER_GAME) {
+    gameEnded = true;
+    decideGameState();
+    return;
+  }
+  if (playerPoints <= 0) {
+    noPoints();
+    return;
+  }
+  const lastNext = dealtCards.remaining === 7;
+  const nextLabel = lastNext ? "Deal the last round" : `Deal round ${roundCount + 1}`;
+  const messages = {
+    win: ["You played your cards right", `Four right in a row. You win ${playerWager} points.`],
+    lose: ["You've been dealt a bad hand", `The ${turned} went the other way. You lose ${playerWager} points.`],
+    draw: ["It's a stand-off", `The ${turned} is a match. Your ${playerWager} points stay with you.`],
+  };
+  ui.prompt.textContent = `Round ${roundCount} of ${ROUNDS_PER_GAME} is over`;
+  showResult(messages[status][0], messages[status][1], nextLabel, decideGameState, "Cash out", displayScore);
+}
+
+/**
+ * Determine game state to decide next action
+ */
+function decideGameState() {
+  const next = nextGameState(gameEnded, dealtCards.remaining, playerPoints);
+  if (next === "gameOver") {
+    gameOver();
+  } else if (next === "drawCards") {
+    drawCards(false);
+  } else if (next === "finalRound") {
+    finalRound();
+  } else if (next === "noPoints") {
+    noPoints();
+  }
+}
+
+/**
+ * Deal the last round of the deck
+ */
+function finalRound() {
+  drawCards(true);
+}
+
+/**
+ * Show the final score after ten rounds and keep the best score
+ */
+function gameOver() {
+  const scoreResult = resolveHighScore(readHighScore(), playerPoints);
+  highScore = scoreResult.highScore;
+  if (scoreResult.improved) {
+    writeHighScore(playerPoints);
+  }
+  gameEnded = true;
+  displayStats();
+  ui.prompt.textContent = "That's the whole deck";
+  showResult(
+    scoreResult.improved ? "A new best score" : "Game over",
+    `You finished ten rounds with ${playerPoints} points. Your best is ${highScore}.`,
+    "Play again",
+    shuffleCards
+  );
+}
+
+/**
+ * Show the score when the player cashes out early
  */
 function displayScore() {
   gameEnded = true;
-  deleteModal();
-  createModal();
-  bsTitle = document.getElementById("modal-title");
-  bsText = document.getElementById("modal-text");
-  bsBtn1 = document.getElementById("modal-btn-1");
-  bsBtn2 = document.getElementById("modal-btn-2");
-  bsBtn1.remove();
-  bsBtn2.remove();
-  bsTitle.innerText = "THANKS FOR PLAYING";
-  bsText.innerHTML = `<p>Your final score was ${playerPoints} points</p>`;
-  bsText.innerHTML += `<p class="sub-text">Redirecting (in 5 seconds)</p>`;
-  displayModal();
-}
-
-/**
- * Final round notification
- */
-function finalRound() {
-  createModal();
-  bsTitle = document.getElementById("modal-title");
-  bsText = document.getElementById("modal-text");
-  bsBtn1 = document.getElementById("modal-btn-1");
-  bsBtn2 = document.getElementById("modal-btn-2");
-  bsTitle.innerText = "LAST ROUND";
-  bsText.innerText = "This is your final round of cards from this deck";
-  bsBtn1.innerText = "OK";
-  bsBtn2.innerText = "Exit";
-  bsBtn1.addEventListener("click", function () {
-    deleteModal();
-    drawCards();
-  });
-  bsBtn2.addEventListener("click", function () {
-    displayScore();
-    setTimeout(() => {
-      leaveGame(linkElement.href);
-    }, 5000);
-  });
-  displayModal();
+  ui.prompt.textContent = "You left the table";
+  showResult(
+    "Thanks for playing",
+    `You cashed out with ${playerPoints} points. Only a full ten rounds can set a best score.`,
+    "New game",
+    shuffleCards
+  );
 }
 
 /**
  * End the game if the player has no points
  */
 function noPoints() {
-  createModal();
-  bsTitle = document.getElementById("modal-title");
-  bsText = document.getElementById("modal-text");
-  bsBtn1 = document.getElementById("modal-btn-1");
-  bsBtn2 = document.getElementById("modal-btn-2");
-  bsTitle.innerText = "YOU'RE BANKRUPT!";
-  bsText.innerText = "You cannot play without any points. Start over?";
-  bsBtn1.innerText = "Yes";
-  bsBtn2.innerText = "No";
-  bsBtn1.addEventListener("click", function () {
-    deleteModal();
-    shuffleCards();
-  });
-  bsBtn2.addEventListener("click", function () {
-    displayScore();
-    setTimeout(() => {
-      leaveGame(linkElement.href);
-    }, 5000);
-  });
-  displayModal();
+  gameEnded = true;
+  ui.prompt.textContent = "Out of points";
+  showResult(
+    "It's a Busted Flush!",
+    "You can't play without points. A new game starts you on 100.",
+    "Start over",
+    shuffleCards
+  );
 }
 
 /**
- * Leave the game
- */
-const linkIds = ["home-page-link", "game-page-link", "faq-page-link"];
-linkIds.forEach(id => {
-  const linkElement = document.getElementById(id);
-  if (linkElement) {
-    linkElement.addEventListener("click", function (event) {
-      event.preventDefault();
-      createModal();
-      bsTitle = document.getElementById("modal-title");
-      bsText = document.getElementById("modal-text");
-      bsBtn1 = document.getElementById("modal-btn-1");
-      bsBtn2 = document.getElementById("modal-btn-2");
-      bsTitle.innerText = "LEAVE THE GAME";
-      bsText.innerText = "Are you sure you want to abandon the game?";
-      bsBtn1.innerText = "Yes";
-      bsBtn2.innerText = "No";
-      bsBtn1.addEventListener("click", function () {
-        displayScore();
-        setTimeout(() => {
-          leaveGame(linkElement.href);
-        }, 5000);
-      });
-      bsBtn2.addEventListener("click", function () {
-        deleteModal();
-      });
-      displayModal();
-    });
-  }
-});
-
-/**
- * Leave game.html and return to the specified URL
+ * Leave the table and go to the specified URL
  */
 function leaveGame(url) {
   window.location.href = url || "index.html";
 }
 
-shuffleCards();
+/**
+ * Ask before a link takes the player away from a game in progress
+ */
+function confirmLeave(event) {
+  if (gameEnded || roundCount === 0 || typeof ui.leaveDialog.showModal !== "function") {
+    return;
+  }
+  event.preventDefault();
+  const url = event.currentTarget.href;
+  ui.leaveDialog.returnValue = "";
+  ui.leaveDialog.onclose = () => {
+    if (ui.leaveDialog.returnValue === "leave") {
+      leaveGame(url);
+    }
+  };
+  ui.leaveDialog.showModal();
+}
+
+/**
+ * Call higher or lower from the keyboard
+ */
+function handleKeys(event) {
+  if (event.target.closest("input, textarea, dialog") || event.altKey || event.ctrlKey || event.metaKey) {
+    return;
+  }
+  const key = event.key.toLowerCase();
+  if (key === "h" || key === "arrowup") {
+    event.preventDefault();
+    makeCall("Higher");
+  } else if (key === "l" || key === "arrowdown") {
+    event.preventDefault();
+    makeCall("Lower");
+  }
+}
+
+/**
+ * Find the page elements, attach the controls and start a game
+ */
+function initTable() {
+  const byId = id => document.getElementById(id);
+  ui = {
+    slots: Array.from(document.querySelectorAll(".cards .slot")),
+    prompt: byId("prompt"),
+    points: byId("points-info"),
+    wager: byId("wager"),
+    round: byId("round-info"),
+    card: byId("card-info"),
+    best: byId("best-info"),
+    aces: byId("aces-info"),
+    acesChip: byId("aces-chip"),
+    panels: {
+      loading: byId("panel-loading"),
+      wager: byId("panel-wager"),
+      call: byId("panel-call"),
+      result: byId("panel-result"),
+    },
+    wagerInput: byId("wager-amount"),
+    wagerMax: byId("wager-max"),
+    wagerError: byId("wager-error"),
+    wagerSubmit: byId("wager-submit"),
+    higherBtn: byId("higher-button"),
+    lowerBtn: byId("lower-button"),
+    resultTitle: byId("result-title"),
+    resultText: byId("result-text"),
+    resultPrimary: byId("result-primary"),
+    resultSecondary: byId("result-secondary"),
+    leaveDialog: byId("leave-dialog"),
+  };
+  highScore = resolveHighScore(readHighScore(), 0).highScore;
+  ui.panels.wager.addEventListener("submit", handleWagerSubmit);
+  document.querySelectorAll("[data-wager]").forEach(btn => btn.addEventListener("click", quickWager));
+  ui.higherBtn.addEventListener("click", () => makeCall("Higher"));
+  ui.lowerBtn.addEventListener("click", () => makeCall("Lower"));
+  document.querySelectorAll(".leave-link").forEach(link => link.addEventListener("click", confirmLeave));
+  document.addEventListener("keydown", handleKeys);
+  displayStats();
+  shuffleCards();
+}
+
+if (typeof document !== "undefined" && document.getElementById("table")) {
+  initTable();
+}
 
 // Exported for Jest. Guarded so the browser never dereferences `module`.
 if (typeof module !== "undefined") {
@@ -666,6 +719,8 @@ if (typeof module !== "undefined") {
     roundIsWon,
     nextGameState,
     resolveHighScore,
-    cardsObject
+    cardsObject,
+    cardName,
+    faceMarkup
   };
 }

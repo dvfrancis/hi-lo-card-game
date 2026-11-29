@@ -6,7 +6,7 @@ The 2026 redesign (issue #79) changed the site. Most screenshots and manual test
 
 - A note below each manual test table names the tests that the redesign changed.
 - The redesign removed `index.js` and its Jest test.
-- The Jest suite now has 2 suites and 40 tests. All tests pass.
+- The Jest suite now has 3 suites and 45 tests. All tests pass.
 
 ## Index
 
@@ -342,7 +342,7 @@ Redesign notes for game.js:
 
 I originally did one test for each of the three JavaScript files (general.js, index.js, and game,js) as, unfortunately, I ran out of time to do any more.
 
-The suite now has 2 suites and 40 tests: 1 test for general.js and 39 tests for game.js. The redesign removed index.js, so its test is gone. The website audit added 11 tests for the card code check, `cardName()` and `faceMarkup()`. Run the tests with `npm test`.
+After the audit, the suite had 2 suites and 40 tests: 1 test for general.js and 39 tests for game.js. The redesign removed index.js, so its test is gone. The website audit added 11 tests for the card code check, `cardName()` and `faceMarkup()`. Dark mode added theme.test.js, with 5 tests for the theme button in theme.js. The suite now has 3 suites and 45 tests. Run the tests with `npm test`.
 
 A bare `module.exports` command at the end of each JavaScript file, which is what Jest needs in order to import the functions, causes an `Uncaught ReferenceError: module is not defined` in the browser. This is because it is Node.js-specific and part of the CommonJS module system, whereas the browser uses the ES6 module system. I originally worked around this by adding the export lines before a test run and deleting them afterwards. The export is now wrapped in a `typeof module` guard instead, so the browser skips the block entirely and the tests can be run at any time with `npm test`. This doesn't affect the functioning of the website in any way.
 
@@ -756,9 +756,77 @@ describe('naming and drawing cards', () => {
 });
 ```
 
-All 40 tests in 2 suites pass.
+### theme.js
 
-The screenshot below shows the run of 2 suites and 40 tests, after the website audit.
+Added with dark mode. `theme.js` keeps the theme choice of the footer "Theme" button.
+
+Export command for Jest testing (guarded, so it is skipped in the browser)
+
+```
+if (typeof module !== "undefined") {
+  module.exports = { nextTheme, readTheme, storeTheme, applyTheme, THEME_KEY };
+}
+```
+
+Jest tests from theme.test.js:
+
+```
+describe('choosing a theme', () => {
+    const {
+        nextTheme,
+        readTheme,
+        storeTheme,
+        applyTheme,
+        THEME_KEY
+    } = require('../theme');
+
+    beforeEach(() => {
+        localStorage.clear();
+        delete document.documentElement.dataset.theme;
+    });
+
+    test('should move from Auto to Light to Dark and back to Auto', () => {
+        expect(nextTheme('auto')).toBe('light');
+        expect(nextTheme('light')).toBe('dark');
+        expect(nextTheme('dark')).toBe('auto');
+    });
+
+    test('should read Auto when nothing, or something unknown, is stored', () => {
+        expect(readTheme()).toBe('auto');
+        localStorage.setItem(THEME_KEY, 'purple');
+        expect(readTheme()).toBe('auto');
+    });
+
+    test('should keep Light and Dark, and forget Auto', () => {
+        storeTheme('dark');
+        expect(readTheme()).toBe('dark');
+        storeTheme('auto');
+        expect(localStorage.getItem(THEME_KEY)).toBeNull();
+    });
+
+    test('should set data-theme for a picked theme and remove it for Auto', () => {
+        applyTheme('dark');
+        expect(document.documentElement.dataset.theme).toBe('dark');
+        applyTheme('auto');
+        expect(document.documentElement.dataset.theme).toBeUndefined();
+    });
+
+    test('should give the theme-color tags the picked colour, then restore them', () => {
+        document.head.innerHTML =
+            '<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">' +
+            '<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">';
+        applyTheme('dark');
+        const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+        expect(metas.map(meta => meta.content)).toEqual(['#151515', '#151515']);
+        applyTheme('auto');
+        expect(metas.map(meta => meta.content)).toEqual(['#FFFFFF', '#151515']);
+    });
+});
+```
+
+All 45 tests in 3 suites pass.
+
+The screenshot below shows the run of 3 suites and 45 tests, after dark mode.
 
 ![Automated test results](documentation/validation/automated/automated-validation-results.webp)
 

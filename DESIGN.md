@@ -10,6 +10,13 @@ colors:
   cyan: "#00A3DA"
   cyan-deep: "#008CBC"
   hair: "rgba(17, 17, 17, 0.28)"
+  dark-stock: "#151515"
+  dark-ink: "#F3F1EC"
+  dark-red: "#FF5A5F"
+  dark-red-deep: "#FF8286"
+  dark-cyan: "#2DBDEE"
+  dark-cyan-deep: "#6BD0F3"
+  dark-hair: "rgba(243, 241, 236, 0.3)"
 typography:
   display:
     fontFamily: "Big Shoulders Display, Arial Narrow, sans-serif"
@@ -173,6 +180,18 @@ The palette is a four-colour print run, with each process colour given one job i
 - **Red on Ink** (#FF5A5F): red suits printed on the reversed live card, where Process Red would be too dark against black.
 
 Tints of the three inks at 75, 50 and 25 percent appear only inside the colour bars and plate swatches.
+
+### Dark mode
+The site follows the visitor's `prefers-color-scheme` setting. The "Theme" button in the footer overrides it with Light or Dark, and Auto hands the choice back to the device. In dark mode the sheet is printed in reverse: the ink is a solid flood, and type, rules and marks knock out to stock. The tokens are remapped, not inverted.
+
+- **Flood** (#151515): the sheet background. It takes the place of Stock White.
+- **Knockout** (#F3F1EC): text, rules, borders, focus rings and marks. It takes the place of Press Black.
+- **Process Red** goes to #FF5A5F, with #FF8286 for hover and error. **Process Cyan** goes to #2DBDEE, with #6BD0F3 for hover.
+- **Hairline** is rgba(243, 241, 236, 0.3).
+- The cards keep the light print. A `.card` rule resets the tokens, so every face, back and medal stays white card stock.
+- The live card gets a 1px knockout edge, because it is black on the black flood.
+- Type on a red or cyan fill (the tabs, the Aces chip, the chip hover) prints in the flood colour. Each pair is 5.98:1 or more.
+- The Black swatch in the plate legend stays #111111, with a hairline edge.
 
 ### Named Rules
 **The Four Inks Rule.** Use stock, ink, red and cyan and their listed shades. A new colour is a new plate on the press, and the sheet has only three.

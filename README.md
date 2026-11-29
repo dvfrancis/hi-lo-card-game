@@ -394,6 +394,15 @@ The website is designed to appeal to all demographics, but the following persona
     - The choice is kept in local storage, under `hi-lo-cookie-consent`.
     - The site uses the Google Analytics measurement ID of dominicfrancis.co.uk. The reports for this site are filtered by host name.
 
+- Dark mode:
+
+    - The site follows the light or dark setting of the device.
+    - The "Theme" button in each footer changes the mode by hand: Auto, then Light, then Dark. Auto follows the device again.
+    - A picked theme is kept in local storage, under `hi-lo-theme`, and applies before the page draws.
+    - In dark mode, the sheet is printed in reverse: a black flood with light type, rules and marks.
+    - The cards stay white card stock, so their faces read the same in both modes.
+    - Each text colour has a contrast of 5.98:1 or more in dark mode.
+
 - No JavaScript:
 
     - The game needs JavaScript. When JavaScript is off, the game table shows a message that tells the visitor to turn it on.
@@ -592,7 +601,7 @@ All website copy has been written by myself.
 
 ## Testing
 
-- The Jest suite has 2 suites and 40 tests. All tests pass.
+- The Jest suite has 3 suites and 45 tests. All tests pass.
 - Run the tests with `npm test`.
 - The redesign changed some of the behaviour that the manual tests record. TESTING.md marks each changed test.
 - Please refer to [TESTING.md](TESTING.md) for details.

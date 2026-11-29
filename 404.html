@@ -7,7 +7,10 @@
   <title>Page not found | HI | LO</title>
   <meta name="description" content="This page of HI | LO does not exist.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <script src="/assets/scripts/theme.js"></script>
   <!-- Root-relative paths: CloudFront serves this page for missing URLs at any depth -->
   <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
@@ -67,7 +70,7 @@
 
     <footer class="foot">
       <p>&copy;<span id="copyright"> 2026 </span><a href="https://www.dominicfrancis.co.uk/" rel="noopener">Dominic Francis</a></p>
-      <p class="foot-links"><a href="/privacy.html">Privacy</a><button type="button" class="text-btn cookie-settings">Cookie settings</button></p>
+      <p class="foot-links"><a href="/privacy.html">Privacy</a><button type="button" class="text-btn cookie-settings">Cookie settings</button><button type="button" class="text-btn theme-toggle" hidden>Theme: Auto</button></p>
     </footer>
   </div>
 

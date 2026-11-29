@@ -7,7 +7,10 @@
   <title>Privacy and cookies | HI | LO</title>
   <meta name="description" content="What HI | LO stores, when Google Analytics runs, and how to change your cookie choice.">
   <meta name="author" content="Dominic Francis">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <script src="assets/scripts/theme.js"></script>
   <link rel="canonical" href="https://hi-lo.dominicfrancis.co.uk/privacy.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HI | LO">
@@ -93,6 +96,7 @@
             <tr><td><code>_ga</code></td><td>Google Analytics</td><td>Tells one visitor from another</td><td>About 2 years</td><td>Only after you accept</td></tr>
             <tr><td><code>_ga_KQEX5744PM</code></td><td>Google Analytics</td><td>Keeps the state of a visit</td><td>About 2 years</td><td>Only after you accept</td></tr>
             <tr><td><code>hi-lo-cookie-consent</code></td><td>This site, in local storage</td><td>Remembers your cookie choice</td><td>Until you clear your browser data</td><td>When you choose</td></tr>
+            <tr><td><code>hi-lo-theme</code></td><td>This site, in local storage</td><td>Remembers a light or dark theme that you pick</td><td>Until you clear your browser data, or pick Auto</td><td>When you pick a theme</td></tr>
             <tr><td><code>high-score</code></td><td>This site, in local storage</td><td>Keeps your best score</td><td>Until you clear your browser data</td><td>After your first full game</td></tr>
           </tbody>
         </table>
@@ -124,7 +128,7 @@
     </main>
     <footer class="foot">
       <p>&copy;<span id="copyright"> 2026 </span><a href="https://www.dominicfrancis.co.uk/" rel="noopener">Dominic Francis</a></p>
-      <p class="foot-links"><a href="privacy.html" aria-current="page">Privacy</a><button type="button" class="text-btn cookie-settings">Cookie settings</button></p>
+      <p class="foot-links"><a href="privacy.html" aria-current="page">Privacy</a><button type="button" class="text-btn cookie-settings">Cookie settings</button><button type="button" class="text-btn theme-toggle" hidden>Theme: Auto</button></p>
       <p class="plates" aria-hidden="true"><span><i class="k100"></i>Black</span><span><i class="r100"></i>Red</span><span><i class="c100"></i>Cyan</span></p>
     </footer>
   </div>

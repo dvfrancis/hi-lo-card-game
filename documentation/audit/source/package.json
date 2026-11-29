@@ -1,4 +1,6 @@
 {
+  "name": "hi-lo-audit-report",
+  "private": true,
   "dependencies": {
     "docx": "^9.16.2"
   }

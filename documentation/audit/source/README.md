@@ -26,7 +26,8 @@ These files make `../website-audit-2026-11.docx`. Do not edit the .docx by hand.
 
 Use Microsoft Word to make a PDF. Word cannot write to most folders on macOS, so save the PDF to Downloads.
 
-1. Run this command from this folder:
+1. Close the report in Word if it is open. The command closes the document without a save.
+2. Run this command from this folder:
 
    ```bash
    osascript -e 'tell application "Microsoft Word"
@@ -37,14 +38,14 @@ Use Microsoft Word to make a PDF. Word cannot write to most folders on macOS, so
    end tell'
    ```
 
-2. Make one image for each page:
+3. Make one image for each page:
 
    ```bash
-   mkdir -p /tmp/audit-pages && swift render.swift ~/Downloads/audit-check.pdf /tmp/audit-pages
+   rm -rf /tmp/audit-pages && mkdir -p /tmp/audit-pages && swift render.swift ~/Downloads/audit-check.pdf /tmp/audit-pages
    ```
 
-3. Look at each image. Make sure that no table row breaks across two pages.
-4. Delete `~/Downloads/audit-check.pdf`.
+4. Look at each image. Make sure that no table row breaks across two pages.
+5. Delete `~/Downloads/audit-check.pdf`.
 
 ## Rules for the text
 

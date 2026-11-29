@@ -9,8 +9,7 @@
 // Important amber, Consider grey). This keeps the many docx quirks (dual
 // table widths in DXA, ShadingType.CLEAR, explicit US-Letter page size,
 // bullets via numbering not unicode) in one place so callers never re-solve
-// them. See references/report-guide.md for the config shape and the
-// client-vs-internal distinction.
+// them. See README.md in this folder, and report.json for the config shape.
 
 const fs = require("fs");
 const {

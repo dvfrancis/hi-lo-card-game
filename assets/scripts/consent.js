@@ -170,8 +170,8 @@ function showBanner(focus) {
   banner.hidden = false;
   reserveSpace(banner);
   if (focus) {
+    // The banner is fixed on screen, so it needs no scroll
     banner.querySelector("button").focus({ preventScroll: true });
-    banner.scrollIntoView({ block: "nearest" });
   }
 }
 

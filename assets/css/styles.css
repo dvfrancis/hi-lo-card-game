@@ -124,6 +124,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   scrollbar-color: var(--ink) var(--stock);
+  /* Focus scrolling keeps controls clear of the fixed cookie banner */
+  scroll-padding-bottom: var(--consent-height, 0px);
 }
 
 body {
@@ -232,7 +234,8 @@ button {
 .sheet {
   position: relative;
   max-width: 1440px;
-  min-height: 100svh;
+  /* Less the cookie banner space, so the banner alone does not make the page scroll */
+  min-height: calc(100svh - var(--consent-height, 0px));
   margin: 0 auto;
   padding: calc(var(--gutter) + 8px) var(--gutter) calc(var(--gutter) * 0.6);
   display: grid;
@@ -813,6 +816,12 @@ button {
   grid-area: 1 / 1;
 }
 
+/* The browser's own [hidden] rule is display: none, so a panel needs a
+   display of its own to keep its space. .call and .wager-form set theirs */
+.panel {
+  display: block;
+}
+
 .controls:focus {
   outline: none;
 }
@@ -1089,6 +1098,12 @@ kbd {
 
 body {
   padding-bottom: var(--consent-height, 0px);
+}
+
+@media print {
+  .consent {
+    display: none;
+  }
 }
 
 .consent-title {

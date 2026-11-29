@@ -39,7 +39,7 @@
           "index.html"
         ],
         "createdAt": "2026-11-29T18:02:14.256Z",
-        "reason": "Checked styles.css:533: hard-stop halftone dots on the cyan card back, a print texture in DESIGN.md, not a glow"
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
       },
       {
         "rule": "radial-halo",
@@ -48,7 +48,7 @@
           "faq.html"
         ],
         "createdAt": "2026-11-29T18:02:14.280Z",
-        "reason": "Checked styles.css:533: hard-stop halftone dots on the cyan card back, a print texture in DESIGN.md, not a glow"
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
       },
       {
         "rule": "radial-halo",
@@ -57,7 +57,7 @@
           "privacy.html"
         ],
         "createdAt": "2026-11-29T18:02:14.308Z",
-        "reason": "Checked styles.css:533: hard-stop halftone dots on the cyan card back, a print texture in DESIGN.md, not a glow"
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
       },
       {
         "rule": "radial-halo",
@@ -66,7 +66,7 @@
           "404.html"
         ],
         "createdAt": "2026-11-29T18:02:14.340Z",
-        "reason": "Checked styles.css:533: hard-stop halftone dots on the cyan card back, a print texture in DESIGN.md, not a glow"
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
       },
       {
         "rule": "radial-halo",
@@ -75,7 +75,7 @@
           "documentation/redesign/share/og-image.html"
         ],
         "createdAt": "2026-11-29T18:02:14.375Z",
-        "reason": "Checked styles.css:533: hard-stop halftone dots on the cyan card back, a print texture in DESIGN.md, not a glow"
+        "reason": "Checked .back-cyan::before in styles.css: halftone dots with a 0.2cqi edge on the cyan card back, a print texture in DESIGN.md, not a glow"
       },
       {
         "rule": "cramped-padding",

@@ -6,13 +6,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Hi-Lo (higher-or-lower) card game — a static site originally built as a Code Institute
 portfolio project. Vanilla JavaScript, no framework, no bundler, no build step for the
-application itself, and no third-party CSS or JS. The 2026 redesign (#79) removed Bootstrap
-and Font Awesome. Fonts (Big Shoulders Display, Archivo) are self-hosted in `assets/fonts/`.
+application itself, and no third-party CSS. The only third-party script is Google Analytics,
+which `consent.js` loads only after the visitor accepts cookies. The 2026 redesign (#79)
+removed Bootstrap and Font Awesome. Fonts (Big Shoulders Display, Archivo) are self-hosted in
+`assets/fonts/`, with their OFL licence texts beside them.
 Card data comes from the [Deck of Cards API](https://www.deckofcardsapi.com/); the card faces
 are drawn in code from each card's API code, not taken from the API's images.
 
 Pages at the repo root: `index.html` (the game table, which is the home page), `faq.html`
-("How to play"), `404.html`, and `game.html` (a redirect to `index.html` for old links).
+("How to play"), `privacy.html` (privacy and cookies), `404.html`, and `game.html` (a redirect
+to `index.html` for old links).
 The visual world is an uncut printer's press sheet; see `.impeccable/surfaces/index-html.md`
 for the direction contract and `DESIGN.md` for tokens.
 
@@ -90,7 +93,7 @@ CSS and `markSlots()` read. Round results show inline through `showResult()`, wh
 `<dialog id="leave-dialog">`, opened by `confirmLeave()` when a nav link would abandon a
 game in progress.
 
-The high score is the only persisted state, in `localStorage` under `high-score`.
+The high score is the only persisted game state, in `localStorage` under `high-score`.
 
 `general.js` (copyright year, loaded on every page) is a few lines.
 
@@ -118,6 +121,21 @@ cannot touch another site's folder, so a wrong path in `build.sh` cannot erase o
 Because CI and local deploys run the identical script, they cannot drift. Assets upload with
 a one-year immutable `Cache-Control`; HTML uploads last with `no-cache`, so a page never goes
 live referencing an asset that has not uploaded yet.
+
+CloudFront adds the security headers and the Content-Security-Policy from a response headers
+policy in `infra/security-headers.yaml` (stack `hi-lo-card-game-security-headers`,
+`us-east-1`). The template's `CspMode` parameter is `report-only` or `enforce`. The CSP allows
+no inline scripts and no style attributes, so keep scripts in files and style with classes. A
+new third-party host must be added to the CSP in that template.
+
+## Analytics and consent
+
+`assets/scripts/consent.js` (loaded with `defer` on every page except `game.html`) sets Consent
+Mode to denied, shows a banner, and loads gtag.js only after Accept. The choice is in
+`localStorage` under `hi-lo-cookie-consent`; the footer's "Cookie settings" button shows the
+banner again. The measurement ID `G-KQEX5744PM` is shared with dominicfrancis.co.uk and
+reports are filtered by host name. `privacy.html` lists every cookie and storage item; update
+it when that changes.
 
 The live site is at `hi-lo.dominicfrancis.co.uk`, a CloudFront alias. GitHub Pages served the
 original deployment and README.md still documents that setup as history, under its own

@@ -74,7 +74,7 @@ Terminology:
 Open decisions:
 
 - `README.md` and `TESTING.md` contain screenshots, wireframes and test evidence of the original design. They are Code Institute assessment deliverables. The redesign makes that evidence out of date. It is not yet decided whether to refresh it or keep it as a record of the original build.
-- Issue #82 (sitemap and robots.txt) and issue #83 (Google Analytics, cookie consent and privacy policy) are open. Issue #83 adds a `privacy.html` page.
+- The site has `robots.txt`, `sitemap.xml` (#82), Google Analytics behind cookie consent, and a `privacy.html` page (#83).
 
 ## Brand Commitments
 

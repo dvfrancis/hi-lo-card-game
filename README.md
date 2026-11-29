@@ -66,9 +66,10 @@ For the site before the redesign, read [the original README](documentation/READM
 5. [Technologies Used](#technologies-used)
 6. [Deployment](#deployment)
     1. [Amazon S3 and CloudFront](#amazon-s3-and-cloudfront)
-    2. [GitHub Pages (original deployment)](#github-pages-original-deployment)
-    3. [Forks](#forks)
-    4. [Local Clones](#local-clones)
+    2. [Security headers](#security-headers)
+    3. [GitHub Pages (original deployment)](#github-pages-original-deployment)
+    4. [Forks](#forks)
+    5. [Local Clones](#local-clones)
 7. [Credits and References](#credits-and-references)
 8. [Acknowledgements](#acknowledgements)
 
@@ -196,7 +197,8 @@ The website is designed to appeal to all demographics, but the following persona
     - All pages use the same press sheet frame: crop marks and colour bars around the edge, as on a printer's sheet.
     - All controls work with a keyboard and show a visible focus state.
     - Each interactive target is at least 44px high.
-    - The site loads no third-party CSS or JavaScript.
+    - The site loads no third-party CSS. The only third-party script is Google Analytics, and it loads only after the visitor accepts cookies.
+    - Each page has Open Graph and Twitter card tags, with a 1200 x 630 share image, so a shared link shows a preview card.
     - The screenshots in this section come from the original design, unless the text says otherwise. The [Redesign](#redesign) section shows the current home page.
 
 - Browser Tab:
@@ -377,6 +379,25 @@ The website is designed to appeal to all demographics, but the following persona
     - The page uses root-relative paths, so its styles load at any depth of address.
     - The browser tab displays the custom favicon and the title "Page not found | HI | LO".
 
+- Privacy and cookies (privacy.html):
+
+    - The page tells the visitor what the site stores, which services receive data, and how to change the cookie choice.
+    - It lists each cookie and each local storage item, with its purpose and how long it lasts.
+    - A link to the page is in the footer of each page.
+
+- Cookie consent:
+
+    - On the first visit, a banner at the top of the page asks the visitor to accept or reject analytics cookies.
+    - Reject takes one click, the same as Accept.
+    - Google Analytics loads only after Accept. With Reject, or no choice, it never loads and sets no cookies.
+    - The "Cookie settings" button in each footer shows the banner again. A reject after an accept removes the Google Analytics cookies.
+    - The choice is kept in local storage, under `hi-lo-cookie-consent`.
+    - The site uses the Google Analytics measurement ID of dominicfrancis.co.uk. The reports for this site are filtered by host name.
+
+- No JavaScript:
+
+    - The game needs JavaScript. When JavaScript is off, the game table shows a message that tells the visitor to turn it on.
+
 #### Future Features
 
 - Add the ability to play the classic version of higher-or-lower.
@@ -555,6 +576,8 @@ The site uses two sans-serif fonts. Both are self-hosted in `assets/fonts/` as v
 
 Each font has a latin file and a latin-ext file. The pages preload the latin files.
 
+Both fonts use the SIL Open Font License 1.1. The licence texts are in `assets/fonts/OFL-BigShouldersDisplay.txt` and `assets/fonts/OFL-Archivo.txt`, and they ship with the fonts.
+
 The original design used Montserrat, Lora and Hind Madurai from Google Fonts. The redesign removed them.
 
 #### Media
@@ -601,7 +624,6 @@ All website copy has been written by myself.
 - [GitHub Pages](https://pages.github.com/) - for the original website hosting.
 - [Gitpod](https://gitpod.io/) - for online coding during the original build.
 - [Figma](https://www.figma.com/) - for flow diagram / flowchart / wireframe design.
-- [Microsoft CoPilot](https://copilot.microsoft.com/) - for general coding advice.
 - [Website Mockup Generator](https://websitemockupgenerator.com/) - for a preview of the site on different devices.
 - [GoFullPage](https://gofullpage.com/) - for exporting full-size web page previews (this does not include Firefox, which does not support it).
 - [Microsoft Photos](https://apps.microsoft.com/detail/9wzdncrfjbh4?hl=en-gb&gl=US) - for image editing.
@@ -628,9 +650,10 @@ The bucket is `portfolio-dominicfrancis`. It holds more than one site. Each site
 
 Deployment is automated. Every push to the main branch that touches an HTML file, anything under `assets/`, `build.sh`, or the workflow file itself triggers the `Deploy site` GitHub Actions workflow, which runs `./build.sh --deploy --yes`.
 
-- `build.sh` copies the four pages and the `assets` directory into a `deploy/` folder, so nothing outside that allowlist can reach the site folder.
+- `build.sh` copies the pages in its allowlist into a `deploy/` folder: `index.html`, `game.html`, `faq.html`, `privacy.html`, `404.html`, `robots.txt` and `sitemap.xml`. Nothing outside that allowlist can reach the site folder.
 - `build.sh` does not copy the Jest tests in `assets/scripts/tests/`.
-- `build.sh` makes a hash from the content of all asset files. It copies the assets into `deploy/assets/<hash>/`, for example `deploy/assets/3f9a1c2b7e/`.
+- `build.sh` copies an image from `assets/images/` only when a page, the stylesheet or a script names it. The README screenshots stay in the repository only.
+- `build.sh` makes a hash from the content of the shipped asset files. It copies the assets into `deploy/assets/<hash>/`, for example `deploy/assets/3f9a1c2b7e/`.
 - `build.sh` then changes each asset path in the HTML files to point to that hash folder.
 - Assets upload first, with a one-year immutable cache header.
 - When an asset changes, the hash changes, so the asset gets a new address. A browser or CloudFront cannot serve an old copy of the CSS or JavaScript after a deploy.
@@ -646,6 +669,40 @@ To deploy manually from a local machine, with the AWS CLI installed and configur
 ```
 
 The script prompts for confirmation before it writes anything to the bucket.
+
+### Security headers
+
+CloudFront adds security headers to each response. The headers come from a response headers policy. The policy is in the CloudFormation stack `hi-lo-card-game-security-headers`, in `us-east-1`. The template is `infra/security-headers.yaml`. A response headers policy has no cost.
+
+The policy sends these headers:
+
+- `Strict-Transport-Security`, for one year. It does not include subdomains, because the parent domain holds other sites.
+- `Content-Security-Policy`. Scripts, styles, fonts and images come from this site. The two exceptions are the Deck of Cards API and Google Analytics.
+- `X-Content-Type-Options: nosniff`.
+- `X-Frame-Options: DENY`. No other site can show the game in a frame.
+- `Referrer-Policy: strict-origin-when-cross-origin`.
+- `Permissions-Policy`. It turns off the camera, the microphone, location and other device features.
+
+The template has the parameter `CspMode`:
+
+- `report-only` sends `Content-Security-Policy-Report-Only`. The browser reports problems in the console, but blocks nothing.
+- `enforce` sends `Content-Security-Policy`. The browser blocks anything that the policy does not allow.
+
+To change the policy:
+
+1. Edit `infra/security-headers.yaml`.
+2. Run `cfn-lint infra/security-headers.yaml`.
+3. Deploy the stack:
+
+```bash
+aws cloudformation deploy --region us-east-1 --stack-name hi-lo-card-game-security-headers --template-file infra/security-headers.yaml --parameter-overrides CspMode=enforce
+```
+
+4. Wait for the message "Successfully created/updated stack".
+
+The policy is attached to the default cache behaviour of distribution `E3BVAHCA09RLS3`. The distribution is not in a CloudFormation stack, so the attachment was made one time with `aws cloudfront update-distribution`. A change to the stack does not change the attachment.
+
+To remove the headers in an emergency, remove `ResponseHeadersPolicyId` from the default cache behaviour of the distribution.
 
 ### GitHub Pages (original deployment)
 

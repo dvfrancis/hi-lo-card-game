@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="10" y="3" width="44" height="58" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="3"/>
-  <g transform="translate(14 17) scale(.36)">
-    <path fill="#00A3DA" transform="translate(6 5)" d="M50 90C20 67 4 49 4 31 4 15 16 5 29 5c10 0 17 6 21 14 4-8 11-14 21-14 13 0 25 10 25 26 0 18-16 36-46 59Z"/>
-    <path fill="#D7262E" d="M50 90C20 67 4 49 4 31 4 15 16 5 29 5c10 0 17 6 21 14 4-8 11-14 21-14 13 0 25 10 25 26 0 18-16 36-46 59Z"/>
-  </g>
+  <!-- HI | LO favicon: a card face with the HIGHER and LOWER arrows.
+       Square corners, and a cyan plate printed out of register behind the
+       card, as DESIGN.md describes. Edges sit on a 4-unit grid, so they
+       stay sharp at 16 px. Source of favicon.ico and the touch icon. -->
+  <rect x="12" y="8" width="48" height="56" fill="#00A3DA"/>
+  <rect x="6" y="2" width="44" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+  <path fill="#D7262E" d="M28 8 46 28H10Z"/>
+  <path fill="#00A3DA" d="M28 52 46 32H10Z"/>
 </svg>

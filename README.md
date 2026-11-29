@@ -211,6 +211,8 @@ The website is designed to appeal to all demographics, but the following persona
 
     - This screenshot shows the original design.
     - A favicon helps users find the site among other tabs, and in a list of bookmarks or favourites.
+    - The redesign replaces the favicon with a card face. A red HIGHER arrow sits above a cyan LOWER arrow, and a cyan plate prints out of register behind the card.
+    - `favicon.svg` is the source. `favicon.ico` holds 16, 32 and 48 px copies for browsers that do not show SVG icons. `apple-touch-icon.png` is the 180 px icon for phone home screens.
 
 - Header:
 

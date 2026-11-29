@@ -67,7 +67,13 @@ const RANK_NAMES = {
 };
 const SUIT_NAMES = { H: "Hearts", D: "Diamonds", S: "Spades", C: "Clubs" };
 
-// Pip positions (x%, y%) inside the pip field of each number card
+// A card code from the API: a rank (A, 2-9, 0 for ten, J, Q, K) then a suit
+const CARD_CODE = /^[A2-90JQK][HDSC]$/;
+const CARDS_PER_ROUND = 5;
+
+// Pip positions (x%, y%) inside the pip field of each number card.
+// Each value names a class in styles.css (px-50, py-33), so the page needs no inline styles.
+// 17, 33, 67 and 83 stand for sixths and thirds of the field.
 const PIP_LAYOUTS = {
   2: [[50, 0], [50, 100]],
   3: [[50, 0], [50, 50], [50, 100]],
@@ -76,8 +82,8 @@ const PIP_LAYOUTS = {
   6: [[0, 0], [100, 0], [0, 50], [100, 50], [0, 100], [100, 100]],
   7: [[0, 0], [100, 0], [50, 25], [0, 50], [100, 50], [0, 100], [100, 100]],
   8: [[0, 0], [100, 0], [50, 25], [0, 50], [100, 50], [50, 75], [0, 100], [100, 100]],
-  9: [[0, 0], [100, 0], [0, 33.3], [100, 33.3], [50, 50], [0, 66.7], [100, 66.7], [0, 100], [100, 100]],
-  0: [[0, 0], [100, 0], [50, 16.7], [0, 33.3], [100, 33.3], [0, 66.7], [100, 66.7], [50, 83.3], [0, 100], [100, 100]],
+  9: [[0, 0], [100, 0], [0, 33], [100, 33], [50, 50], [0, 67], [100, 67], [0, 100], [100, 100]],
+  0: [[0, 0], [100, 0], [50, 17], [0, 33], [100, 33], [0, 67], [100, 67], [50, 83], [0, 100], [100, 100]],
 };
 
 // Game state
@@ -216,6 +222,23 @@ function writeHighScore(points) {
 }
 
 /**
+ * Check that a card code from the API is one this page can draw.
+ * The code goes into page markup, so nothing else gets through
+ */
+function isValidCardCode(code) {
+  return typeof code === "string" && CARD_CODE.test(code);
+}
+
+/**
+ * Check a draw reply from the API: five cards, each with a valid code
+ */
+function isValidHand(reply) {
+  return Boolean(reply) && Array.isArray(reply.cards) &&
+    reply.cards.length === CARDS_PER_ROUND &&
+    reply.cards.every(card => card && isValidCardCode(card.code));
+}
+
+/**
  * Name a card from its API code, for example "QS" is "Queen of Spades"
  */
 function cardName(code) {
@@ -238,7 +261,7 @@ function faceMarkup(code) {
     body = `<span class="ace">${suitUse}</span>`;
   } else {
     const pips = PIP_LAYOUTS[rank].map(([x, y]) =>
-      `<span class="pip${y > 50 ? " pip-flip" : ""}" style="--x:${x};--y:${y}">${suitUse}</span>`
+      `<span class="pip px-${x} py-${y}${y > 50 ? " pip-flip" : ""}">${suitUse}</span>`
     ).join("");
     body = `<span class="pips">${pips}</span>`;
   }
@@ -374,6 +397,10 @@ async function shuffleCards() {
       throw new Error(shuffleReply.statusText);
     }
     const cardDeck = await shuffleReply.json();
+    // The deck id goes into the next request URL, so accept letters and digits only
+    if (!cardDeck || !/^[a-z0-9]+$/i.test(cardDeck.deck_id)) {
+      throw new Error("The shuffle reply did not hold a valid deck id");
+    }
     deckUrl = cardDeck.deck_id;
     playerPoints = 100;
     playerWager = 0;
@@ -401,7 +428,11 @@ async function drawCards(lastRound) {
     if (!drawReply.ok) {
       throw new Error(drawReply.statusText);
     }
-    dealtCards = await drawReply.json();
+    const reply = await drawReply.json();
+    if (!isValidHand(reply)) {
+      throw new Error("The draw reply did not hold five valid cards");
+    }
+    dealtCards = reply;
     initialView();
     currentCardIndex = 0;
     correctGuesses = 0;
@@ -721,6 +752,9 @@ if (typeof module !== "undefined") {
     resolveHighScore,
     cardsObject,
     cardName,
-    faceMarkup
+    faceMarkup,
+    isValidCardCode,
+    isValidHand,
+    PIP_LAYOUTS
   };
 }

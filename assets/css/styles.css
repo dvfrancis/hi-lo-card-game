@@ -175,10 +175,12 @@ button {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr auto;
   row-gap: clamp(20px, 3.4vw, 40px);
+  isolation: isolate;
 }
 
 .press-marks {
   position: absolute;
+  z-index: -1;
   inset: clamp(6px, 1vw, 12px);
   border: 1px solid var(--hair);
   pointer-events: none;
@@ -544,10 +546,22 @@ button {
 
 .pip {
   position: absolute;
-  left: calc(var(--x) * 1%);
-  top: calc(var(--y) * 1%);
   translate: -50% -50%;
 }
+
+/* Pip positions. game.js sets one px- and one py- class on each pip */
+.px-0 { left: 0; }
+.px-50 { left: 50%; }
+.px-100 { left: 100%; }
+.py-0 { top: 0; }
+.py-17 { top: 16.667%; }
+.py-25 { top: 25%; }
+.py-33 { top: 33.333%; }
+.py-50 { top: 50%; }
+.py-67 { top: 66.667%; }
+.py-75 { top: 75%; }
+.py-83 { top: 83.333%; }
+.py-100 { top: 100%; }
 
 .pip .suit {
   width: 16cqi;
@@ -728,6 +742,15 @@ button {
 .panel-note {
   font-size: 1.25rem;
   font-weight: 500;
+}
+
+/* Shown only when JavaScript is off. The game cannot deal without it */
+.noscript {
+  max-width: 40ch;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 2px solid var(--red);
+  font-weight: 600;
 }
 
 .tab {

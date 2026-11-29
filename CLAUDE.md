@@ -6,17 +6,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Hi-Lo (higher-or-lower) card game — a static site originally built as a Code Institute
 portfolio project. Vanilla JavaScript, no framework, no bundler, no build step for the
-application itself. Bootstrap 5.3.3 and Font Awesome load from CDNs; card data and card
-images come from the [Deck of Cards API](https://www.deckofcardsapi.com/).
+application itself, and no third-party CSS. The only third-party script is Google Analytics,
+which `consent.js` loads only after the visitor accepts cookies. The 2026 redesign (#79)
+removed Bootstrap and Font Awesome. Fonts (Big Shoulders Display, Archivo) are self-hosted in
+`assets/fonts/`, with their OFL licence texts beside them.
+Card data comes from the [Deck of Cards API](https://www.deckofcardsapi.com/); the card faces
+are drawn in code from each card's API code, not taken from the API's images.
 
-Four pages at the repo root — `index.html`, `game.html`, `faq.html`, `404.html` — with
-`assets/css/styles.css` and `assets/scripts/`.
+Pages at the repo root: `index.html` (the game table, which is the home page), `faq.html`
+("How to play"), `privacy.html` (privacy and cookies), `404.html`, and `game.html` (a redirect
+to `index.html` for old links).
+The visual world is an uncut printer's press sheet; see `.impeccable/surfaces/index-html.md`
+for the direction contract and `DESIGN.md` for tokens.
 
 ## Commands
 
 ```bash
 npm install          # dev dependencies (Jest toolchain only; the site itself has none)
-npm test             # 3 suites, all passing
+npm test             # 2 suites, 40 tests, all passing
 npx jest assets/scripts/tests/general.test.js   # single suite
 npx jest -t "should update copyright year"      # single test by name
 ./build.sh           # build static site into deploy/
@@ -28,10 +35,11 @@ root with any static server; the pages use relative paths and work either way.
 
 ## Tests
 
-Three suites, 30 tests, all passing. They live in `assets/scripts/tests/` and cover
-`updateCopyrightYear`, `startGame` and `leaveGame`, plus the pure decision helpers
+Two suites, 40 tests, all passing. They live in `assets/scripts/tests/` and cover
+`updateCopyrightYear` and `leaveGame`, plus the pure decision helpers
 extracted from `game.js` in #84 — `judgeGuess`, `roundIsWon`, `isValidWager`,
-`aceValueFor`/`amendCardsObject`/`decideAces`, `nextGameState` and `resolveHighScore`.
+`aceValueFor`/`amendCardsObject`/`decideAces`, `nextGameState` and `resolveHighScore` —
+and the card helpers `isValidCardCode`, `isValidHand`, `cardName` and `faceMarkup` (#97).
 Those helpers hold the decisions only; the callers keep every DOM and state side effect,
 so the tests never stand up a game DOM. The rest of `game.js` stays uncovered, which is
 why statement coverage sits around 24%.
@@ -49,44 +57,57 @@ run and deleted before committing. A bare `module.exports` throws
 in `c616128`; the guard keeps the export permanently without that cost. [TESTING.md](TESTING.md)
 (around line 280) reflects the current arrangement.
 
-`assets/scripts/game.js` calls `shuffleCards()` at the bottom of the file, so merely
-requiring it in a suite would fire a `fetch` that jsdom cannot service. `jest.setup.js` stubs
-`global.fetch` with a promise that never settles, and `jest.config.js` loads it through
-`setupFiles`, so the module imports quietly.
+`assets/scripts/game.js` starts a game only when the page has a `#table` element
+(`initTable()`), so requiring it in a suite does nothing. `jest.setup.js` still stubs
+`global.fetch` with a promise that never settles, as a guard, through `setupFiles` in
+`jest.config.js`.
 
 ## Architecture
 
 **`assets/scripts/game.js`** holds effectively all the game logic in module-level mutable
 state (`playerPoints`, `roundCount`, `currentCardIndex`, `dealtCards`, `gameEnded`, …) with
-functions mutating it directly. There is no state container and no separation between logic
-and DOM — functions like `calculateOutcome()` update the score and then call
-`continueGame()`, which builds a modal. Reading one function rarely tells you the whole
-story; trace the call chain.
+functions mutating it directly. There is no state container — functions like
+`calculateOutcome()` update the score and then call `continueGame()`, which shows the round
+result. Reading one function rarely tells you the whole story; trace the call chain.
+`initTable()` collects every element into the `ui` object once.
 
 The round flow is: `shuffleCards()` → `drawCards()` (fetches 5 cards) → `getWager()` →
 `handleWagerSubmit()` → `playerChoice()` → `flipCard()` → `calculateOutcome()` →
 `continueGame()` → `decideGameState()`, which either draws again, triggers `finalRound()`
-(7 cards remaining), `noPoints()` (bankrupt), or `gameOver()` (round 10).
+(7 cards remaining), `noPoints()` (bankrupt), or `gameOver()` (round 10). `makeCall()` sits
+between the HIGHER/LOWER buttons (or the H, L and arrow keys) and `flipCard()`; it waits for
+the card-turn animation before `calculateOutcome()`.
+
+Card faces come from `faceMarkup()`. Pips are placed with `px-*`/`py-*` classes, not inline
+styles, so a strict Content-Security-Policy can block inline styles. Every draw goes through
+`isValidHand()` before any card code reaches the page.
 
 Card values live in `cardsObject`, keyed by the API's card codes (`cardAS`, `card0H` — note
 `0` means ten). Aces are re-valued 1 or 14 at random each round by `decideAces()` →
 `amendCardsObject()`, so the same key can mean different things between rounds.
 
-Modals are hand-rolled: `createModal()` injects a Bootstrap-markup string into the body and
-`deleteModal()` removes it. Bootstrap's JS is not driving them — `displayModal()` sets
-`style.display` and adds the `show` class manually. Each `create` must be paired with a
-`delete`, or listeners accumulate on stale nodes.
+The controls are four panels written in `index.html` (`#panel-loading`, `#panel-wager`,
+`#panel-call`, `#panel-result`). `showPanel()` shows one and sets `body[data-state]`, which
+CSS and `markSlots()` read. Round results show inline through `showResult()`, which assigns
+`onclick` (not `addEventListener`) so handlers never pile up. The only modal is the native
+`<dialog id="leave-dialog">`, opened by `confirmLeave()` when a nav link would abandon a
+game in progress.
 
-The high score is the only persisted state, in `localStorage` under `high-score`.
+The high score is the only persisted game state, in `localStorage` under `high-score`.
 
-`general.js` (copyright year, loaded on every page) and `index.js` (Play button) are a few
-lines each.
+`general.js` (copyright year, loaded on every page) is a few lines.
 
 ## Build and deployment
 
-`build.sh` copies an **allowlist** into `deploy/` — `PAGES=(index.html game.html faq.html
-404.html)` and `DIRS=(assets)`. A new top-level page will not ship until it is added to that
-array. `deploy/` is wiped on every run and is gitignored.
+`build.sh` copies an **allowlist** into `deploy/` — the `PAGES` array, plus `assets/`. A new
+top-level page will not ship until it is added to that array. `deploy/` is wiped on every
+run and is gitignored. Assets are copied into `deploy/assets/<hash>/`, where the hash comes
+from their content, and the HTML is rewritten to point there. This is what lets the
+one-year immutable cache work: a changed file always gets a new URL. `assets/scripts/tests/`
+is excluded. `assets/images/` is mostly README screenshots, so the build copies only the
+images that a page, the stylesheet or a script names. The share image (`og-image.png`) and
+the touch icon are captured from the HTML sources in `documentation/redesign/share/`. `404.html` uses root-relative paths (`/assets/...`) because CloudFront serves it
+for missing URLs at any depth, so open it through a server, not from the file system.
 
 Deployment is S3 + CloudFront in `eu-west-2` (bucket `portfolio-dominicfrancis`, folder
 `hi-lo`, distribution `E3BVAHCA09RLS3`). The bucket holds several sites, one folder each.
@@ -100,6 +121,21 @@ cannot touch another site's folder, so a wrong path in `build.sh` cannot erase o
 Because CI and local deploys run the identical script, they cannot drift. Assets upload with
 a one-year immutable `Cache-Control`; HTML uploads last with `no-cache`, so a page never goes
 live referencing an asset that has not uploaded yet.
+
+CloudFront adds the security headers and the Content-Security-Policy from a response headers
+policy in `infra/security-headers.yaml` (stack `hi-lo-card-game-security-headers`,
+`us-east-1`). The template's `CspMode` parameter is `report-only` or `enforce`. The CSP allows
+no inline scripts and no style attributes, so keep scripts in files and style with classes. A
+new third-party host must be added to the CSP in that template.
+
+## Analytics and consent
+
+`assets/scripts/consent.js` (loaded with `defer` on every page except `game.html`) sets Consent
+Mode to denied, shows a banner, and loads gtag.js only after Accept. The choice is in
+`localStorage` under `hi-lo-cookie-consent`; the footer's "Cookie settings" button shows the
+banner again. The measurement ID `G-KQEX5744PM` is shared with dominicfrancis.co.uk and
+reports are filtered by host name. `privacy.html` lists every cookie and storage item; update
+it when that changes.
 
 The live site is at `hi-lo.dominicfrancis.co.uk`, a CloudFront alias. GitHub Pages served the
 original deployment and README.md still documents that setup as history, under its own

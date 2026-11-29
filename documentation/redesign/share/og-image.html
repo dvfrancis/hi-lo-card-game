@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source of assets/images/og-image.png, the share image. Capture at 1200 x 630. -->
+<html lang="en"><head><meta charset="UTF-8"><title>Share image</title>
+<link rel="stylesheet" href="../../../assets/css/styles.css">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--stock)}
+.og{position:relative;width:1200px;height:630px;box-sizing:border-box;padding:56px 72px;display:grid;grid-template-columns:1fr 520px;align-items:center;gap:40px}
+.og .mast{font-size:11rem;margin:0}
+.og .tag{font-family:var(--text);font-size:34px;line-height:1.25;margin:18px 0 0;max-width:20ch;color:var(--ink)}
+.og .fan{display:flex;gap:18px}
+.og .fan{align-items:flex-start}.og .hand{width:160px;flex:none}.og .hand:nth-child(2){margin-top:40px}.og .hand:nth-child(3){margin-top:80px}
+.og .reg{position:absolute;width:34px;height:34px;color:var(--ink)}
+.og .tl{top:14px;left:14px}.og .tr{top:14px;right:14px}.og .bl{bottom:14px;left:14px}.og .br{bottom:14px;right:14px}
+.og .bar{position:absolute;left:72px;bottom:22px;display:flex}
+.og .bar i.k100{background:var(--ink)}.og .bar i.k50{background:#888}.og .bar i.r100{background:var(--red)}.og .bar i.r50{background:#EB9297}.og .bar i.c100{background:var(--cyan)}.og .bar i.c50{background:#80D1ED}.og .bar i{width:34px;height:14px;display:block}
+</style></head>
+<body class="page-table">
+<svg class="sprite" aria-hidden="true">
+<symbol id="suit-H" viewBox="0 0 100 100"><path d="M50 90C20 67 4 49 4 31 4 15 16 5 29 5c10 0 17 6 21 14 4-8 11-14 21-14 13 0 25 10 25 26 0 18-16 36-46 59Z"/></symbol>
+<symbol id="suit-S" viewBox="0 0 100 100"><path d="M50 4C40 22 8 38 8 60c0 14 11 22 22 22 8 0 14-4 17-10-1 10-5 18-13 24h32c-8-6-12-14-13-24 3 6 9 10 17 10 11 0 22-8 22-22C92 38 60 22 50 4Z"/></symbol>
+<symbol id="reg-mark" viewBox="0 0 34 34"><circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="17" r="5"/><path d="M17 0v34M0 17h34" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+</svg>
+<div class="og">
+  <svg class="reg tl"><use href="#reg-mark"/></svg><svg class="reg tr"><use href="#reg-mark"/></svg>
+  <svg class="reg bl"><use href="#reg-mark"/></svg><svg class="reg br"><use href="#reg-mark"/></svg>
+  <div>
+    <h1 class="mast"><span>HI</span><span class="pipe"></span><span>LO</span></h1>
+    <p class="tag">The higher-or-lower card game. Call the next four cards.</p>
+  </div>
+  <div class="fan">
+    <div class="hand"><div class="card is-up"><div class="card-inner"><div class="face front ink-red" id="c1"></div><div class="face back back-red"></div></div></div></div>
+    <div class="hand"><div class="card is-up"><div class="card-inner"><div class="face front" id="c2"></div><div class="face back back-cyan"></div></div></div></div>
+    <div class="hand"><div class="card"><div class="card-inner"><div class="face front"></div><div class="face back back-red"><span class="medal">HI<br>LO</span></div></div></div></div>
+  </div>
+  <span class="bar"><i class="k100"></i><i class="k50"></i><i class="r100"></i><i class="r50"></i><i class="c100"></i><i class="c50"></i></span>
+</div>
+<script>window.module = undefined;</script>
+<script src="../../../assets/scripts/game.js"></script>
+<script>
+document.getElementById("c1").innerHTML = faceMarkup("7H");
+document.getElementById("c2").innerHTML = faceMarkup("KS");
+</script>
+</body></html>

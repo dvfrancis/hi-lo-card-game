@@ -1,0 +1,178 @@
+/**
+ * Cookie consent for Google Analytics.
+ *
+ * Google Analytics does not load until the visitor accepts. Consent Mode v2
+ * starts as "denied". Accept sets analytics_storage to "granted" and loads
+ * gtag.js. Reject, or no choice, means GA never loads and sets no cookies.
+ *
+ * The choice is kept in localStorage, not in a cookie. The "Cookie settings"
+ * button in each page footer shows the banner again.
+ *
+ * The measurement ID is the one for dominicfrancis.co.uk. Reports for this
+ * site are filtered by host name in Google Analytics.
+ *
+ * All of this is in one file, with no inline script, so the
+ * Content-Security-Policy does not need 'unsafe-inline' for scripts.
+ */
+const GA_ID = "G-KQEX5744PM";
+const CONSENT_KEY = "hi-lo-cookie-consent"; // "granted" or "denied"
+
+window.dataLayer = window.dataLayer || [];
+
+function gtag() {
+  window.dataLayer.push(arguments);
+}
+
+gtag("consent", "default", {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+});
+
+function readConsent() {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+function storeConsent(value) {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+  } catch (error) {
+    // The choice holds for this visit only
+  }
+}
+
+let analyticsLoaded = false;
+
+/**
+ * Load gtag.js one time, after consent
+ */
+function loadAnalytics() {
+  if (analyticsLoaded) {
+    return;
+  }
+  analyticsLoaded = true;
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(script);
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+}
+
+/**
+ * Remove the cookies that GA set, when the visitor withdraws consent
+ */
+function clearAnalyticsCookies() {
+  const host = location.hostname;
+  const domains = ["", host, `.${host}`, ".dominicfrancis.co.uk"];
+  document.cookie.split(";").forEach(cookie => {
+    const name = cookie.split("=")[0].trim();
+    if (name.indexOf("_ga") !== 0) {
+      return;
+    }
+    domains.forEach(domain => {
+      document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domain ? `;domain=${domain}` : ""}`;
+    });
+  });
+}
+
+function grantConsent() {
+  gtag("consent", "update", { analytics_storage: "granted" });
+  loadAnalytics();
+}
+
+function denyConsent() {
+  gtag("consent", "update", { analytics_storage: "denied" });
+  clearAnalyticsCookies();
+}
+
+let banner = null;
+
+/**
+ * Build the consent banner. It is a region, not a modal: the page stays usable
+ */
+function buildBanner() {
+  const element = document.createElement("section");
+  element.className = "consent";
+  element.setAttribute("aria-labelledby", "consent-title");
+
+  const title = document.createElement("h2");
+  title.id = "consent-title";
+  title.className = "consent-title";
+  title.textContent = "Cookies";
+
+  const text = document.createElement("p");
+  text.append("Google Analytics shows how people use HI\u00A0|\u00A0LO. It sets cookies only if you accept. Read the ");
+  const link = document.createElement("a");
+  link.href = "/privacy.html"; // Root-relative: the 404 page can show at any depth
+  link.textContent = "privacy notice";
+  text.append(link, ".");
+
+  const actions = document.createElement("div");
+  actions.className = "consent-actions";
+  [["accept", "Accept"], ["reject", "Reject"]].forEach(([value, label]) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chip-btn";
+    button.dataset.consent = value;
+    button.textContent = label;
+    actions.append(button);
+  });
+
+  element.append(title, text, actions);
+  element.addEventListener("click", event => {
+    const button = event.target.closest("[data-consent]");
+    if (!button) {
+      return;
+    }
+    if (button.dataset.consent === "accept") {
+      storeConsent("granted");
+      grantConsent();
+    } else {
+      storeConsent("denied");
+      denyConsent();
+    }
+    element.hidden = true;
+  });
+  return element;
+}
+
+/**
+ * Show the banner. It goes first in the page, so it is the first stop after
+ * the skip link. It does not take focus, because the game table moves focus
+ * to the wager input when the cards are dealt
+ */
+function showBanner(focus) {
+  if (!banner) {
+    banner = buildBanner();
+    document.body.prepend(banner);
+  }
+  banner.hidden = false;
+  if (focus) {
+    banner.querySelector("button").focus({ preventScroll: true });
+    banner.scrollIntoView({ block: "nearest" });
+  }
+}
+
+function initConsent() {
+  document.querySelectorAll(".cookie-settings").forEach(button => {
+    button.addEventListener("click", () => showBanner(true));
+  });
+  const choice = readConsent();
+  if (choice === "granted") {
+    grantConsent();
+  } else if (choice !== "denied") {
+    showBanner(false);
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initConsent);
+} else {
+  initConsent();
+}

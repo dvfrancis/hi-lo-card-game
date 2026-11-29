@@ -24,20 +24,36 @@ DISTRIBUTION_ID="E3BVAHCA09RLS3"
 # stray file at the root can't silently end up on the bucket.
 # documentation/ is Code Institute assessment material; package.json/jest are
 # test tooling only. Neither belongs on the live site.
-PAGES=(index.html game.html faq.html 404.html)
-DIRS=(assets)
+PAGES=(index.html game.html faq.html privacy.html 404.html robots.txt sitemap.xml)
 
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
 for f in "${PAGES[@]}"; do
-  cp "$f" "$OUT/$f"
+  [ -f "$f" ] && cp "$f" "$OUT/$f"
 done
 
-for d in "${DIRS[@]}"; do
-  # --exclude .*: macOS metadata must never reach S3.
-  rsync -a --exclude '.*' "$d/" "$OUT/$d/"
+# Assets upload with a one-year immutable Cache-Control. CloudFront and browsers
+# keep them for that year, so a changed file must get a new URL. The assets go
+# into a folder named from a hash of their content, and the pages are rewritten
+# to point there. --exclude .*: macOS metadata must never reach S3.
+# tests/: the Jest suites are not part of the site.
+# images/: most of these are README screenshots. Only the images that a page,
+# the stylesheet or a script names are copied.
+STAGE="$OUT/assets-stage"
+mkdir -p "$STAGE/images"
+rsync -a --exclude '.*' --exclude 'scripts/tests/' --exclude 'images/' assets/ "$STAGE/"
+for img in assets/images/*; do
+  name="$(basename "$img")"
+  if grep -qF "images/$name" "$OUT"/*.html assets/css/*.css assets/scripts/*.js; then
+    cp "$img" "$STAGE/images/$name"
+  fi
 done
+ASSET_VERSION="$(cd "$STAGE" && find . -type f -print0 | sort -z | xargs -0 shasum -a 256 \
+  | shasum -a 256 | cut -c1-10)"
+mkdir -p "$OUT/assets"
+mv "$STAGE" "$OUT/assets/$ASSET_VERSION"
+perl -pi -e "s#(?<=[\"/])assets/#assets/$ASSET_VERSION/#g" "$OUT"/*.html
 
 # Belt and braces: strip any dotfiles that slipped through.
 find "$OUT" -name '.DS_Store' -delete

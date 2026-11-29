@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  HI LO card game - CloudFront response headers policy with the security
+  headers and the Content Security Policy. Attach it to distribution
+  E3BVAHCA09RLS3. A response headers policy has no cost.
+
+# Deploy (CloudFront policies are global; the stack lives in us-east-1):
+#   aws cloudformation deploy --region us-east-1 \
+#     --stack-name hi-lo-card-game-security-headers \
+#     --template-file infra/security-headers.yaml \
+#     --parameter-overrides CspMode=enforce
+# Then attach the policy to the default cache behaviour of the distribution.
+# The README section "Security headers" gives the steps.
+
+Parameters:
+  CspMode:
+    Type: String
+    Default: enforce
+    AllowedValues:
+      - report-only
+      - enforce
+    Description: >-
+      report-only sends Content-Security-Policy-Report-Only, which blocks
+      nothing. enforce sends Content-Security-Policy.
+
+Conditions:
+  Enforce: !Equals [!Ref CspMode, enforce]
+
+Mappings:
+  Csp:
+    Policy:
+      # Each host agrees with a script in assets/scripts/:
+      # game.js calls the Deck of Cards API, and consent.js loads Google
+      # Analytics after the visitor accepts. The pages have no inline
+      # scripts and no style attributes, so neither needs 'unsafe-inline'.
+      Value: >-
+        default-src 'self';
+        script-src 'self' https://www.googletagmanager.com;
+        style-src 'self';
+        img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com;
+        font-src 'self';
+        connect-src 'self' https://www.deckofcardsapi.com https://deckofcardsapi.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;
+        object-src 'none';
+        base-uri 'self';
+        form-action 'self';
+        frame-ancestors 'none'
+
+Resources:
+  SecurityHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub "${AWS::StackName}"
+        Comment: Security headers for hi-lo.dominicfrancis.co.uk
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            # No IncludeSubdomains and no Preload. The parent domain holds
+            # other sites, and this site does not control them.
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: false
+            Preload: false
+            Override: true
+          ContentTypeOptions:
+            Override: true
+          FrameOptions:
+            FrameOption: DENY
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: strict-origin-when-cross-origin
+            Override: true
+          ContentSecurityPolicy: !If
+            - Enforce
+            - ContentSecurityPolicy: !FindInMap [Csp, Policy, Value]
+              Override: true
+            - !Ref AWS::NoValue
+        CustomHeadersConfig:
+          Items:
+            - Header: Permissions-Policy
+              Value: >-
+                accelerometer=(), bluetooth=(), camera=(),
+                display-capture=(), geolocation=(), gyroscope=(), hid=(),
+                magnetometer=(), microphone=(), midi=(), payment=(), serial=(),
+                usb=(), xr-spatial-tracking=()
+              Override: true
+            - !If
+              - Enforce
+              - !Ref AWS::NoValue
+              - Header: Content-Security-Policy-Report-Only
+                Value: !FindInMap [Csp, Policy, Value]
+                Override: true
+
+Outputs:
+  PolicyId:
+    Description: The ID to attach to the default cache behaviour.
+    Value: !GetAtt SecurityHeadersPolicy.Id

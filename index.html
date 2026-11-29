@@ -2,102 +2,177 @@
 <html lang="en">
 
 <head>
-  <!-- Meta Tags -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description"
-    content="Welcome to Hi-Lo, a deceptively simple card game where the player has to decide if the next card is higher or lower.">
-  <meta name="keywords" content="hi-lo, higher-or-lower, hi-lo card game, higher-or-lower card game">
+  <title>HI | LO: the higher-or-lower card game</title>
+  <meta name="description" content="Play HI | LO, a higher-or-lower card game. Wager your points, call the next four cards and see how far you can go.">
   <meta name="author" content="Dominic Francis">
-  <!-- Website CSS -->
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://hi-lo.dominicfrancis.co.uk/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HI | LO">
+  <meta property="og:title" content="HI | LO: the higher-or-lower card game">
+  <meta property="og:description" content="Play HI | LO, a higher-or-lower card game. Wager your points, call the next four cards and see how far you can go.">
+  <meta property="og:url" content="https://hi-lo.dominicfrancis.co.uk/">
+  <meta property="og:image" content="https://hi-lo.dominicfrancis.co.uk/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The HI | LO masthead beside a seven of hearts, a king of spades and a face-down card.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@300;400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-    rel="stylesheet">
-  <!-- Custom Favicon -->
-  <link rel="shortcut icon" type="image/x-icon" href="assets/images/favicon.ico">
-  <title>HI | LO - How Far Can You Go?</title>
+  <script src="assets/scripts/consent.js" defer></script>
+  <link rel="icon" href="assets/images/favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 </head>
 
-<body>
-  <!-- Header / Navigation -->
-  <header id="header" class="container-fluid fixed-top">
-    <div class="row d-flex align-items-center">
-      <div class="col-4 col-sm-6 col-md-6 col-lg-8 d-flex align-items-center justify-content-start">
-        <div id="website-title">HI | LO</div>
-      </div>
-      <div class="col-8 col-sm-6 col-md-6 col-lg-4 d-flex align-items-center justify-content-end">
-        <ul class="nav nav-pills">
-          <li class="nav-item">
-            <a class="nav-link active me-2 home-link" aria-current="page" href="index.html"
-              aria-label="Link to home page">HOME</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link me-2 game-link" aria-current="page" href="game.html"
-              aria-label="Link to game page">GAME</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link faq-link" href="faq.html" aria-label="Link to FAQ page">FAQ</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </header>
+<body class="page-table" data-state="loading">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="suit-H" viewBox="0 0 100 100">
+      <path d="M50 90C20 67 4 49 4 31 4 15 16 5 29 5c10 0 17 6 21 14 4-8 11-14 21-14 13 0 25 10 25 26 0 18-16 36-46 59Z" />
+    </symbol>
+    <symbol id="suit-D" viewBox="0 0 100 100">
+      <path d="M50 3 87 50 50 97 13 50Z" />
+    </symbol>
+    <symbol id="suit-S" viewBox="0 0 100 100">
+      <path d="M50 4C40 22 8 38 8 60c0 14 11 22 22 22 8 0 14-4 17-10-1 10-5 18-13 24h32c-8-6-12-14-13-24 3 6 9 10 17 10 11 0 22-8 22-22C92 38 60 22 50 4Z" />
+    </symbol>
+    <symbol id="suit-C" viewBox="0 0 100 100">
+      <circle cx="50" cy="27" r="19" />
+      <circle cx="27" cy="59" r="19" />
+      <circle cx="73" cy="59" r="19" />
+      <circle cx="50" cy="52" r="12" />
+      <path d="M46 58c0 18-5 29-13 38h34c-8-9-13-20-13-38Z" />
+    </symbol>
+    <symbol id="arrow-up" viewBox="0 0 100 100">
+      <path d="M50 12 92 88H8Z" />
+    </symbol>
+    <symbol id="reg-mark" viewBox="0 0 34 34">
+      <circle cx="17" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="17" cy="17" r="5" />
+      <path d="M17 0v34M0 17h34" fill="none" stroke="currentColor" stroke-width="1.2" />
+    </symbol>
+  </svg>
 
-  <main id="index-main">
-    <!-- Website Introduction -->
-    <section id="site-intro-section" class="container-fluid d-flex justify-content-center align-items-center">
-      <div class="row justify-content-center text-center col-12">
-        <div id="index-content">
-          <h1 class="mt-5 mb-3">HI | LO</h1>
-          <h2 class="mb-5">HOW FAR CAN YOU GO?</h2>
-          <input type="submit" id="play-game" class="mb-5" value="PLAY">
-          <div class="index-text pt-5 px-5 pb-2 mt-4 mb-5">
-            <p>Welcome to HI | LO, the ultimate card game experience where your intuition and luck are put to the test!
-              <p>You are challenged to predict whether the next card drawn will be higher or
-                lower than the current one, and with each correct guess, you move closer to victory, but one wrong move
-                may set you back further than you like.</p>
-              <p>HI | LO is perfect for casual gamers and enthusiasts alike, offering endless entertainment and
-                excitement. Its sleek and user-friendly interface makes it easy for players of all
-                ages
-                to jump right in and start playing.</p>
-              <p class="mb-5">Whether you're a seasoned card shark or a newcomer to the world of card games, HI | LO
-                provides a fun and
-                engaging experience for everyone.</p>
+  <a class="skip-link" href="#controls">Skip to the game controls</a>
+
+  <div class="sheet">
+    <div class="press-marks" aria-hidden="true">
+      <svg class="reg reg-tl"><use href="#reg-mark" /></svg>
+      <svg class="reg reg-tr"><use href="#reg-mark" /></svg>
+      <svg class="reg reg-bl"><use href="#reg-mark" /></svg>
+      <svg class="reg reg-br"><use href="#reg-mark" /></svg>
+      <svg class="reg reg-ml reg-plate"><use href="#reg-mark" /></svg>
+      <svg class="reg reg-mr reg-plate"><use href="#reg-mark" /></svg>
+      <span class="bar-v bar-left"><i class="r100"></i><i class="r50"></i><i class="r25"></i><i class="k100"></i></span>
+      <span class="bar-v bar-right"><i class="c100"></i><i class="c50"></i><i class="c25"></i><i class="k50"></i></span>
+      <span class="colour-bar">
+        <i class="k100"></i><i class="k75"></i><i class="k50"></i><i class="k25"></i>
+        <i class="r100"></i><i class="r50"></i><i class="r25"></i>
+        <i class="c100"></i><i class="c50"></i><i class="c25"></i>
+      </span>
+    </div>
+
+    <header class="masthead">
+      <h1 class="mast"><span>HI</span><span class="pipe" aria-hidden="true"></span><span class="visually-hidden">|</span><span>LO</span></h1>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" class="leave-link" aria-current="page">Play</a>
+        <a href="faq.html" class="leave-link">How to play</a>
+      </nav>
+    </header>
+
+    <dl class="slug" aria-label="Game status">
+      <div class="cell cell-points"><dt>Points</dt><dd id="points-info">100</dd></div>
+      <div class="cell"><dt>Wager</dt><dd id="wager">0</dd></div>
+      <div class="cell"><dt>Round</dt><dd><span id="round-info">0</span><small> / 10</small></dd></div>
+      <div class="cell"><dt>Card</dt><dd><span id="card-info">0</span><small> / 5</small></dd></div>
+      <div class="cell cell-best"><dt>Best</dt><dd id="best-info">0</dd></div>
+    </dl>
+
+    <main id="table" class="table">
+      <ol class="cards" aria-label="This round's cards">
+        <li class="slot"><div class="card"><div class="card-inner"><div class="face front"></div><div class="face back back-red"><span class="medal">HI<br>LO</span></div></div></div><p class="cap"><span class="cap-text">Your card</span><b>1</b></p></li>
+        <li class="slot"><div class="card"><div class="card-inner"><div class="face front"></div><div class="face back back-cyan"><span class="medal">HI<br>LO</span></div></div></div><p class="cap"><span class="cap-text">Face down</span><b>2</b></p></li>
+        <li class="slot"><div class="card"><div class="card-inner"><div class="face front"></div><div class="face back back-red"><span class="medal">HI<br>LO</span></div></div></div><p class="cap"><span class="cap-text">Face down</span><b>3</b></p></li>
+        <li class="slot"><div class="card"><div class="card-inner"><div class="face front"></div><div class="face back back-cyan"><span class="medal">HI<br>LO</span></div></div></div><p class="cap"><span class="cap-text">Face down</span><b>4</b></p></li>
+        <li class="slot"><div class="card"><div class="card-inner"><div class="face front"></div><div class="face back back-red"><span class="medal">HI<br>LO</span></div></div></div><p class="cap"><span class="cap-text">Face down</span><b>5</b></p></li>
+      </ol>
+
+      <section class="ask" aria-labelledby="prompt">
+        <h2 id="prompt" aria-live="polite">Shuffling the deck</h2>
+        <p class="aces" id="aces-chip" hidden><span class="chip">A</span>Aces are&nbsp;<strong id="aces-info">HIGH</strong>&nbsp;this round</p>
+      </section>
+
+      <section id="controls" class="controls" tabindex="-1" aria-label="Game controls">
+        <div class="panel" id="panel-loading">
+          <p class="panel-note">Dealing from a fresh deck…</p>
+          <noscript><p class="noscript">HI | LO needs JavaScript to deal the cards. Turn on JavaScript in your browser, then reload this page.</p></noscript>
+        </div>
+
+        <form class="panel wager-form" id="panel-wager" hidden novalidate>
+          <label for="wager-amount">Your wager</label>
+          <div class="wager-row">
+            <input type="number" id="wager-amount" name="wager" inputmode="numeric" min="1" max="100" step="1"
+              aria-describedby="wager-hint wager-error" autocomplete="off">
+            <button type="submit" class="tab tab-deal" id="wager-submit">Deal</button>
+          </div>
+          <p class="wager-hint" id="wager-hint">From 1 to <span id="wager-max">100</span> points.</p>
+          <div class="quick" role="group" aria-label="Quick wagers">
+            <button type="button" class="chip-btn" data-wager="10">10</button>
+            <button type="button" class="chip-btn" data-wager="25">25</button>
+            <button type="button" class="chip-btn" data-wager="half">Half</button>
+            <button type="button" class="chip-btn" data-wager="all">All in</button>
+          </div>
+          <p class="wager-error" id="wager-error" role="alert"></p>
+        </form>
+
+        <div class="panel call" id="panel-call" hidden>
+          <div class="tab-wrap">
+            <button type="button" class="tab tab-hi" id="higher-button" aria-keyshortcuts="H ArrowUp">
+              <span>Higher</span><svg class="arrow" aria-hidden="true"><use href="#arrow-up" /></svg>
+            </button>
+          </div>
+          <div class="tab-wrap">
+            <button type="button" class="tab tab-lo" id="lower-button" aria-keyshortcuts="L ArrowDown">
+              <span>Lower</span><svg class="arrow arrow-down" aria-hidden="true"><use href="#arrow-up" /></svg>
+            </button>
+          </div>
+          <p class="keys">Keys: <kbd>H</kbd> or <kbd>↑</kbd> higher, <kbd>L</kbd> or <kbd>↓</kbd> lower</p>
+        </div>
+
+        <div class="panel result" id="panel-result" hidden>
+          <h3 id="result-title" class="result-title"></h3>
+          <p id="result-text" class="result-text"></p>
+          <div class="result-actions">
+            <button type="button" class="tab tab-deal" id="result-primary"></button>
+            <button type="button" class="text-btn" id="result-secondary"></button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-  </main>
-  <!-- Footer / Social Media Icons -->
-  <footer id="footer" class="container-fluid">
-    <div class="row justify-content-center text-center">
-      <div class="col-10 col-lg-9 pt-3 pb-3">
-        <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer" class="fa-brands fa-square-threads"
-          aria-label="Visit Threads"></a>
-        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"
-          class="fa-brands fa-square-instagram" aria-label="Visit Instagram"></a>
-        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer"
-          class="fa-brands fa-square-facebook" aria-label="Visit Facebook"></a>
-        &#169;<span id="copyright" class="text-center"></span>
-        <a href="https://www.dominicfrancis.co.uk/" target="_blank" class="copyright-text" rel="noopener noreferrer"
-          aria-label="Visit Dominic Francis's website">DOMINIC FRANCIS</a>
+    <footer class="foot">
+      <p>&copy;<span id="copyright"> 2026 </span><a href="https://www.dominicfrancis.co.uk/" rel="noopener">Dominic Francis</a></p>
+      <p class="foot-links"><a href="privacy.html" class="leave-link">Privacy</a><button type="button" class="text-btn cookie-settings">Cookie settings</button></p>
+      <p class="plates" aria-hidden="true"><span><i class="k100"></i>Black</span><span><i class="r100"></i>Red</span><span><i class="c100"></i>Cyan</span></p>
+    </footer>
+  </div>
+
+  <dialog id="leave-dialog" class="sheet-dialog" aria-labelledby="leave-title">
+    <form method="dialog">
+      <h2 id="leave-title">Leave the table?</h2>
+      <p>This game's points will be lost. Your best score is kept.</p>
+      <div class="result-actions">
+        <button type="submit" class="tab tab-deal" value="leave">Leave</button>
+        <button type="submit" class="text-btn" value="stay" autofocus>Keep playing</button>
       </div>
-    </div>
-  </footer>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
-  </script>
-  <script src="https://kit.fontawesome.com/9a47a7f2a8.js" crossorigin="anonymous"></script>
+    </form>
+  </dialog>
+
   <script src="assets/scripts/general.js"></script>
-  <script src="assets/scripts/index.js"></script>
+  <script src="assets/scripts/game.js"></script>
 </body>
 
 </html>

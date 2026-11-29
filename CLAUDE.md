@@ -20,7 +20,7 @@ for the direction contract and `DESIGN.md` for tokens.
 
 ```bash
 npm install          # dev dependencies (Jest toolchain only; the site itself has none)
-npm test             # 2 suites, all passing
+npm test             # 2 suites, 40 tests, all passing
 npx jest assets/scripts/tests/general.test.js   # single suite
 npx jest -t "should update copyright year"      # single test by name
 ./build.sh           # build static site into deploy/
@@ -32,10 +32,11 @@ root with any static server; the pages use relative paths and work either way.
 
 ## Tests
 
-Two suites, 29 tests, all passing. They live in `assets/scripts/tests/` and cover
+Two suites, 40 tests, all passing. They live in `assets/scripts/tests/` and cover
 `updateCopyrightYear` and `leaveGame`, plus the pure decision helpers
 extracted from `game.js` in #84 — `judgeGuess`, `roundIsWon`, `isValidWager`,
-`aceValueFor`/`amendCardsObject`/`decideAces`, `nextGameState` and `resolveHighScore`.
+`aceValueFor`/`amendCardsObject`/`decideAces`, `nextGameState` and `resolveHighScore` —
+and the card helpers `isValidCardCode`, `isValidHand`, `cardName` and `faceMarkup` (#97).
 Those helpers hold the decisions only; the callers keep every DOM and state side effect,
 so the tests never stand up a game DOM. The rest of `game.js` stays uncovered, which is
 why statement coverage sits around 24%.
@@ -74,6 +75,10 @@ The round flow is: `shuffleCards()` → `drawCards()` (fetches 5 cards) → `get
 between the HIGHER/LOWER buttons (or the H, L and arrow keys) and `flipCard()`; it waits for
 the card-turn animation before `calculateOutcome()`.
 
+Card faces come from `faceMarkup()`. Pips are placed with `px-*`/`py-*` classes, not inline
+styles, so a strict Content-Security-Policy can block inline styles. Every draw goes through
+`isValidHand()` before any card code reaches the page.
+
 Card values live in `cardsObject`, keyed by the API's card codes (`cardAS`, `card0H` — note
 `0` means ten). Aces are re-valued 1 or 14 at random each round by `decideAces()` →
 `amendCardsObject()`, so the same key can mean different things between rounds.
@@ -96,7 +101,9 @@ top-level page will not ship until it is added to that array. `deploy/` is wiped
 run and is gitignored. Assets are copied into `deploy/assets/<hash>/`, where the hash comes
 from their content, and the HTML is rewritten to point there. This is what lets the
 one-year immutable cache work: a changed file always gets a new URL. `assets/scripts/tests/`
-is excluded. `404.html` uses root-relative paths (`/assets/...`) because CloudFront serves it
+is excluded. `assets/images/` is mostly README screenshots, so the build copies only the
+images that a page, the stylesheet or a script names. The share image (`og-image.png`) and
+the touch icon are captured from the HTML sources in `documentation/redesign/share/`. `404.html` uses root-relative paths (`/assets/...`) because CloudFront serves it
 for missing URLs at any depth, so open it through a server, not from the file system.
 
 Deployment is S3 + CloudFront in `eu-west-2` (bucket `portfolio-dominicfrancis`, folder

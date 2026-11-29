@@ -6,7 +6,7 @@ The 2026 redesign (issue #79) changed the site. Most screenshots and manual test
 
 - A note below each manual test table names the tests that the redesign changed.
 - The redesign removed `index.js` and its Jest test.
-- The Jest suite now has 2 suites and 29 tests. All tests pass.
+- The Jest suite now has 2 suites and 40 tests. All tests pass.
 
 ## Index
 
@@ -336,12 +336,13 @@ Redesign notes for game.js:
 - `displayScore()` now shows the final points on the table after "Cash out". It does not change the page.
 - `drawCards()` and `flipCard()` now use `faceMarkup()`, which draws each card face from its API card code. The site does not use the card images of the API.
 - New functions: `quickWager()` fills in a quick wager, and `handleKeys()` reads the H, L, Up and Down keys.
+- `isValidCardCode()` and `isValidHand()` check each draw from the API. A reply that does not hold five valid card codes shows the connection error.
 
 ## Automated Validation
 
 I originally did one test for each of the three JavaScript files (general.js, index.js, and game,js) as, unfortunately, I ran out of time to do any more.
 
-The suite now has 2 suites and 29 tests: 1 test for general.js and 28 tests for game.js. The redesign removed index.js, so its test is gone. Run the tests with `npm test`.
+The suite now has 2 suites and 40 tests: 1 test for general.js and 39 tests for game.js. The redesign removed index.js, so its test is gone. The website audit added 11 tests for the card code check, `cardName()` and `faceMarkup()`. Run the tests with `npm test`.
 
 A bare `module.exports` command at the end of each JavaScript file, which is what Jest needs in order to import the functions, causes an `Uncaught ReferenceError: module is not defined` in the browser. This is because it is Node.js-specific and part of the CommonJS module system, whereas the browser uses the ES6 module system. I originally worked around this by adding the export lines before a test run and deleting them afterwards. The export is now wrapped in a `typeof module` guard instead, so the browser skips the block entirely and the tests can be run at any time with `npm test`. This doesn't affect the functioning of the website in any way.
 
@@ -449,7 +450,10 @@ if (typeof module !== "undefined") {
     resolveHighScore,
     cardsObject,
     cardName,
-    faceMarkup
+    faceMarkup,
+    isValidCardCode,
+    isValidHand,
+    PIP_LAYOUTS
   };
 }
 ```
@@ -663,11 +667,98 @@ describe('resolving the high score', () => {
         });
     });
 });
+
+describe('checking card codes from the API', () => {
+    const {
+        isValidCardCode,
+        isValidHand
+    } = require('../game');
+
+    test('should accept every code in a 52-card deck', () => {
+        const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'J', 'Q', 'K'];
+        const suits = ['H', 'D', 'S', 'C'];
+        ranks.forEach(rank => suits.forEach(suit => {
+            expect(isValidCardCode(rank + suit)).toBe(true);
+        }));
+    });
+
+    test('should refuse codes that are not cards', () => {
+        ['', '1H', 'AX', 'ah', 'AHS', '10H', '<img>', null, undefined, 7].forEach(code => {
+            expect(isValidCardCode(code)).toBe(false);
+        });
+    });
+
+    test('should accept a hand of five valid cards', () => {
+        const cards = ['AS', '0H', 'KD', '2C', '7S'].map(code => ({ code }));
+        expect(isValidHand({ cards })).toBe(true);
+    });
+
+    test('should refuse a hand with a missing, extra or bad card', () => {
+        const good = ['AS', '0H', 'KD', '2C', '7S'].map(code => ({ code }));
+        expect(isValidHand({ cards: good.slice(0, 4) })).toBe(false);
+        expect(isValidHand({ cards: [...good, { code: '3H' }] })).toBe(false);
+        expect(isValidHand({ cards: [...good.slice(0, 4), { code: '<b>' }] })).toBe(false);
+        expect(isValidHand({ cards: [...good.slice(0, 4), null] })).toBe(false);
+        expect(isValidHand({})).toBe(false);
+        expect(isValidHand(null)).toBe(false);
+    });
+});
+
+describe('naming and drawing cards', () => {
+    const {
+        cardName,
+        faceMarkup,
+        PIP_LAYOUTS
+    } = require('../game');
+
+    test('should name cards in full, with 0 as ten', () => {
+        expect(cardName('QS')).toBe('Queen of Spades');
+        expect(cardName('0H')).toBe('Ten of Hearts');
+        expect(cardName('AD')).toBe('Ace of Diamonds');
+        expect(cardName('2C')).toBe('Two of Clubs');
+    });
+
+    test('should print one pip for each point on a number card', () => {
+        ['2', '3', '4', '5', '6', '7', '8', '9', '0'].forEach(rank => {
+            const pips = faceMarkup(rank + 'S').match(/class="pip /g) || [];
+            expect(pips.length).toBe(rank === '0' ? 10 : Number(rank));
+        });
+    });
+
+    test('should print a court letter for J, Q and K, and one large pip for an Ace', () => {
+        expect(faceMarkup('KH')).toContain('<span class="court"><b>K</b>');
+        expect(faceMarkup('AH')).toContain('<span class="ace">');
+        expect(faceMarkup('AH')).not.toContain('class="pip ');
+    });
+
+    test('should show 10 as the index of a ten', () => {
+        expect(faceMarkup('0C')).toContain('<b>10</b>');
+    });
+
+    test('should use the suit symbol of the card', () => {
+        expect(faceMarkup('5D')).toContain('href="#suit-D"');
+    });
+
+    test('should place pips with classes, not inline styles', () => {
+        const markup = faceMarkup('9H');
+        expect(markup).not.toContain('style=');
+        expect(markup).toContain('px-50 py-50');
+    });
+
+    test('should only use pip positions that styles.css defines', () => {
+        const xs = new Set([0, 50, 100]);
+        const ys = new Set([0, 17, 25, 33, 50, 67, 75, 83, 100]);
+        Object.values(PIP_LAYOUTS).flat().forEach(([x, y]) => {
+            expect(xs.has(x)).toBe(true);
+            expect(ys.has(y)).toBe(true);
+        });
+    });
+});
 ```
 
-All 29 tests in 2 suites pass.
+All 40 tests in 2 suites pass.
 
-The screenshot below shows an earlier run, from before the redesign removed the index.js test. It needs a new capture.
+The screenshot below shows the run of 2 suites and 40 tests, after the website audit.
 
 ![Automated test results](documentation/validation/automated/automated-validation-results.webp)
 

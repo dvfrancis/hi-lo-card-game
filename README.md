@@ -569,7 +569,7 @@ All website copy has been written by myself.
 
 ## Testing
 
-- The Jest suite has 2 suites and 29 tests. All tests pass.
+- The Jest suite has 2 suites and 40 tests. All tests pass.
 - Run the tests with `npm test`.
 - The redesign changed some of the behaviour that the manual tests record. TESTING.md marks each changed test.
 - Please refer to [TESTING.md](TESTING.md) for details.

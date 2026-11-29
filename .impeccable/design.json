@@ -341,7 +341,7 @@
       },
       {
         "name": "reduced-motion",
-        "value": "transition: none",
+        "value": "transition: none; animation: none",
         "purpose": "Card turn, ink settle, tab fill and chevron cut straight to the end state."
       },
       {
@@ -453,8 +453,8 @@
       "kind": "custom",
       "refersTo": "",
       "description": "Stock White card face with a Press Black border, the red HIGHER and cyan LOWER triangles, and a cyan plate behind it. Source: assets/images/favicon.svg.",
-      "html": "<div class=\"ds-icons\"><svg class=\"ds-fav ds-fav-64\" viewBox=\"0 0 64 64\" aria-label=\"HI | LO favicon\"><rect x=\"12\" y=\"8\" width=\"48\" height=\"56\" fill=\"#00A3DA\"/><rect x=\"6\" y=\"2\" width=\"44\" height=\"52\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"4\"/><path fill=\"#D7262E\" d=\"M28 8 44 24H12Z\"/><path fill=\"#00A3DA\" d=\"M28 48 44 32H12Z\"/></svg><svg class=\"ds-fav ds-fav-16\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"12\" y=\"8\" width=\"48\" height=\"56\" fill=\"#00A3DA\"/><rect x=\"6\" y=\"2\" width=\"44\" height=\"52\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"4\"/><path fill=\"#D7262E\" d=\"M28 8 44 24H12Z\"/><path fill=\"#00A3DA\" d=\"M28 48 44 32H12Z\"/></svg></div>",
-      "css": ".ds-icons{display:flex;align-items:flex-end;gap:24px;padding:12px;}.ds-fav{display:block;}.ds-fav-64{width:128px;height:128px;}.ds-fav-16{width:16px;height:16px;}"
+      "html": "<div class=\"ds-icons\"><svg class=\"ds-fav ds-fav-large\" viewBox=\"0 0 64 64\" aria-label=\"HI | LO favicon\"><rect x=\"12\" y=\"8\" width=\"48\" height=\"56\" fill=\"#00A3DA\"/><rect x=\"6\" y=\"2\" width=\"44\" height=\"52\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"4\"/><path fill=\"#D7262E\" d=\"M28 8 44 24H12Z\"/><path fill=\"#00A3DA\" d=\"M28 48 44 32H12Z\"/></svg><svg class=\"ds-fav ds-fav-16\" viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"12\" y=\"8\" width=\"48\" height=\"56\" fill=\"#00A3DA\"/><rect x=\"6\" y=\"2\" width=\"44\" height=\"52\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"4\"/><path fill=\"#D7262E\" d=\"M28 8 44 24H12Z\"/><path fill=\"#00A3DA\" d=\"M28 48 44 32H12Z\"/></svg></div>",
+      "css": ".ds-icons{display:flex;align-items:flex-end;gap:24px;padding:12px;}.ds-fav{display:block;}.ds-fav-large{width:128px;height:128px;}.ds-fav-16{width:16px;height:16px;}"
     },
     {
       "name": "Leave dialog",

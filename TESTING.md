@@ -756,9 +756,77 @@ describe('naming and drawing cards', () => {
 });
 ```
 
+### theme.js
+
+Added with dark mode. `theme.js` keeps the theme choice of the footer "Theme" button.
+
+Export command for Jest testing (guarded, so it is skipped in the browser)
+
+```
+if (typeof module !== "undefined") {
+  module.exports = { nextTheme, readTheme, storeTheme, applyTheme, THEME_KEY };
+}
+```
+
+Jest tests from theme.test.js:
+
+```
+describe('choosing a theme', () => {
+    const {
+        nextTheme,
+        readTheme,
+        storeTheme,
+        applyTheme,
+        THEME_KEY
+    } = require('../theme');
+
+    beforeEach(() => {
+        localStorage.clear();
+        delete document.documentElement.dataset.theme;
+    });
+
+    test('should move from Auto to Light to Dark and back to Auto', () => {
+        expect(nextTheme('auto')).toBe('light');
+        expect(nextTheme('light')).toBe('dark');
+        expect(nextTheme('dark')).toBe('auto');
+    });
+
+    test('should read Auto when nothing, or something unknown, is stored', () => {
+        expect(readTheme()).toBe('auto');
+        localStorage.setItem(THEME_KEY, 'purple');
+        expect(readTheme()).toBe('auto');
+    });
+
+    test('should keep Light and Dark, and forget Auto', () => {
+        storeTheme('dark');
+        expect(readTheme()).toBe('dark');
+        storeTheme('auto');
+        expect(localStorage.getItem(THEME_KEY)).toBeNull();
+    });
+
+    test('should set data-theme for a picked theme and remove it for Auto', () => {
+        applyTheme('dark');
+        expect(document.documentElement.dataset.theme).toBe('dark');
+        applyTheme('auto');
+        expect(document.documentElement.dataset.theme).toBeUndefined();
+    });
+
+    test('should give the theme-color tags the picked colour, then restore them', () => {
+        document.head.innerHTML =
+            '<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">' +
+            '<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">';
+        applyTheme('dark');
+        const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+        expect(metas.map(meta => meta.content)).toEqual(['#151515', '#151515']);
+        applyTheme('auto');
+        expect(metas.map(meta => meta.content)).toEqual(['#FFFFFF', '#151515']);
+    });
+});
+```
+
 All 45 tests in 3 suites pass.
 
-The screenshot below shows the run of 2 suites and 40 tests, after the website audit. It does not include theme.test.js.
+The screenshot below shows the run of 3 suites and 45 tests, after dark mode.
 
 ![Automated test results](documentation/validation/automated/automated-validation-results.webp)
 

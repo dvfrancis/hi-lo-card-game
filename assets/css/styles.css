@@ -89,7 +89,9 @@
   }
 }
 
-/* The same tokens when the visitor picks Dark with the theme button */
+/* The same tokens when the visitor picks Dark with the theme button.
+   If --stock changes, change THEME_COLOURS in theme.js and the theme-color
+   tags in each page head too. */
 :root[data-theme="dark"] {
   --stock: #151515;
   --ink: #F3F1EC;
@@ -153,7 +155,6 @@ ul {
 ::selection {
   color: #111111;
   background: var(--cyan);
-  color: var(--ink);
 }
 
 a {
@@ -1558,13 +1559,13 @@ kbd {
   :root:not([data-theme="light"]) .slot.is-live .front {
     box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.55);
   }
-  
+
   /* The legend names the black plate, which is now the flood itself */
   :root:not([data-theme="light"]) .plates .k100 {
     background: #111111;
     outline: 1px solid var(--hair);
   }
-  
+
   /* Type on a red or cyan fill prints in the flood colour */
   :root:not([data-theme="light"]) .tab-lo,
   :root:not([data-theme="light"]) .aces .chip,

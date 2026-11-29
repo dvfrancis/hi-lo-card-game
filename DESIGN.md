@@ -283,6 +283,11 @@ Bold, loud and printed in a solid process colour.
 - **Crop marks:** short ink ticks at the card corners from 760px, and under the call tabs.
 - **Plate legend:** three small swatches named Black, Red and Cyan in the footer, hidden on phones.
 
+### Favicon
+- A square Stock White card face with a Press Black border. A Process Red up arrow (HIGHER) sits above a Process Cyan down arrow (LOWER), the same triangles as the call tabs.
+- A Process Cyan plate sits behind the card, offset right and down, after the Misregistration Rule.
+- `assets/images/favicon.svg` is the source. Its edges sit on a 4-unit grid in a 64-unit view box, so they stay sharp at 16px. `favicon.ico` (16, 32 and 48px) and `apple-touch-icon.png` (180px) are rendered from it.
+
 ### Slug line
 The game statistics in one ruled row: Points, Wager, Round, Card and Best. A 2px ink rule sits above and a 1px ink rule below, with hairline dividers between cells. Terms use Label and figures use Numeral with tabular figures. Points prints in Process Red.
 

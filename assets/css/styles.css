@@ -58,6 +58,35 @@
   color-scheme: light;
 }
 
+/* Dark mode: the sheet printed in reverse. The ink is a solid flood, and the
+   type, rules and marks knock out to stock. Process red and cyan go up in
+   lightness so they keep their contrast on the flood. The cards stay white
+   card stock (see the .card rule in this block), as cards on a dark table do. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --stock: #151515;
+    --ink: #F3F1EC;
+    --red: #FF5A5F;
+    --red-deep: #FF8286;
+    --cyan: #2DBDEE;
+    --cyan-deep: #6BD0F3;
+    --hair: rgba(243, 241, 236, 0.3);
+    color-scheme: dark;
+  }
+
+  /* The cards keep the light print */
+  .card {
+    --stock: #FFFFFF;
+    --ink: #111111;
+    --red: #D7262E;
+    --red-deep: #B51D24;
+    --cyan: #00A3DA;
+    --cyan-deep: #008CBC;
+    --hair: rgba(17, 17, 17, 0.28);
+    color: var(--ink);
+  }
+}
+
 /* Base */
 *,
 *::before,
@@ -97,6 +126,7 @@ ul {
 }
 
 ::selection {
+  color: #111111;
   background: var(--cyan);
   color: var(--ink);
 }
@@ -251,15 +281,15 @@ button {
 }
 
 .k100 { background: var(--ink); }
-.k75 { background: rgba(17, 17, 17, 0.75); }
-.k50 { background: rgba(17, 17, 17, 0.5); }
-.k25 { background: rgba(17, 17, 17, 0.25); }
+.k75 { background: color-mix(in srgb, var(--ink) 75%, transparent); }
+.k50 { background: color-mix(in srgb, var(--ink) 50%, transparent); }
+.k25 { background: color-mix(in srgb, var(--ink) 25%, transparent); }
 .r100 { background: var(--red); }
-.r50 { background: rgba(215, 38, 46, 0.5); }
-.r25 { background: rgba(215, 38, 46, 0.25); }
+.r50 { background: color-mix(in srgb, var(--red) 50%, transparent); }
+.r25 { background: color-mix(in srgb, var(--red) 25%, transparent); }
 .c100 { background: var(--cyan); }
-.c50 { background: rgba(0, 163, 218, 0.5); }
-.c25 { background: rgba(0, 163, 218, 0.25); }
+.c50 { background: color-mix(in srgb, var(--cyan) 50%, transparent); }
+.c25 { background: color-mix(in srgb, var(--cyan) 25%, transparent); }
 
 /* Masthead and navigation */
 .masthead {
@@ -1492,5 +1522,27 @@ kbd {
 
   .ink-settle {
     animation: none;
+  }
+}
+
+/* Dark mode, component layer. It sits last so it wins over the component
+   rules above. The tokens are remapped in the dark block under Tokens. */
+@media (prefers-color-scheme: dark) {
+  /* The live card is black on a black flood, so its edge is printed in stock */
+  .slot.is-live .front {
+    box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.55);
+  }
+
+  /* The legend names the black plate, which is now the flood itself */
+  .plates .k100 {
+    background: #111111;
+    outline: 1px solid var(--hair);
+  }
+
+  /* Type on a red or cyan fill prints in the flood colour */
+  .tab-lo,
+  .aces .chip,
+  .chip-btn:hover {
+    color: var(--stock);
   }
 }

@@ -18,6 +18,10 @@ Pages at the repo root: `index.html` (the game table, which is the home page), `
 to `index.html` for old links).
 The visual world is an uncut printer's press sheet; see `.impeccable/surfaces/index-html.md`
 for the direction contract and `DESIGN.md` for tokens.
+Dark mode follows `prefers-color-scheme`. It remaps the tokens in a `@media` block under
+Tokens, and a `.card` rule in that block restores the light print so cards stay white stock.
+Component overrides for dark mode sit in a second `@media` block at the end of `styles.css`,
+so they win on source order. Use tokens for any new colour, never a literal.
 
 ## Commands
 

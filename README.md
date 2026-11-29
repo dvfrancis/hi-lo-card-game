@@ -394,6 +394,13 @@ The website is designed to appeal to all demographics, but the following persona
     - The choice is kept in local storage, under `hi-lo-cookie-consent`.
     - The site uses the Google Analytics measurement ID of dominicfrancis.co.uk. The reports for this site are filtered by host name.
 
+- Dark mode:
+
+    - The site follows the light or dark setting of the device.
+    - In dark mode, the sheet is printed in reverse: a black flood with light type, rules and marks.
+    - The cards stay white card stock, so their faces read the same in both modes.
+    - Each text colour has a contrast of 5.98:1 or more in dark mode.
+
 - No JavaScript:
 
     - The game needs JavaScript. When JavaScript is off, the game table shows a message that tells the visitor to turn it on.

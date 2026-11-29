@@ -182,8 +182,15 @@ button {
   outline-offset: 4px;
 }
 
-[hidden] {
+[hidden]:not(.panel):not(.aces) {
   display: none !important;
+}
+
+/* A hidden control panel or aces chip keeps its space. The table then
+   keeps its height when the cards are dealt, so nothing below it moves */
+.panel[hidden],
+.aces[hidden] {
+  visibility: hidden;
 }
 
 .visually-hidden {
@@ -764,6 +771,10 @@ button {
   line-height: 0.98;
   text-wrap: balance;
   max-width: 18ch;
+  /* Three lines are kept free before the first deal, so the controls do
+     not move down when the prompt gets longer. Only the last-round prompt
+     can need four lines, on a narrow phone, after the player taps */
+  min-height: 2.94em;
 }
 
 .ask em {
@@ -792,6 +803,16 @@ button {
 }
 
 /* Controls */
+/* The four panels share one grid cell, so the controls are always as tall
+   as the tallest panel */
+.controls {
+  display: grid;
+}
+
+.controls > .panel {
+  grid-area: 1 / 1;
+}
+
 .controls:focus {
   outline: none;
 }

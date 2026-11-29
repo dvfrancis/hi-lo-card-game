@@ -38,10 +38,21 @@ done
 # into a folder named from a hash of their content, and the pages are rewritten
 # to point there. --exclude .*: macOS metadata must never reach S3.
 # tests/: the Jest suites are not part of the site.
-ASSET_VERSION="$(find assets -type f ! -name '.*' ! -path 'assets/scripts/tests/*' -print0 \
-  | sort -z | xargs -0 shasum -a 256 | shasum -a 256 | cut -c1-10)"
-mkdir -p "$OUT/assets/$ASSET_VERSION"
-rsync -a --exclude '.*' --exclude 'scripts/tests/' assets/ "$OUT/assets/$ASSET_VERSION/"
+# images/: most of these are README screenshots. Only the images that a page,
+# the stylesheet or a script names are copied.
+STAGE="$OUT/assets-stage"
+mkdir -p "$STAGE/images"
+rsync -a --exclude '.*' --exclude 'scripts/tests/' --exclude 'images/' assets/ "$STAGE/"
+for img in assets/images/*; do
+  name="$(basename "$img")"
+  if grep -qF "images/$name" "$OUT"/*.html assets/css/*.css assets/scripts/*.js; then
+    cp "$img" "$STAGE/images/$name"
+  fi
+done
+ASSET_VERSION="$(cd "$STAGE" && find . -type f -print0 | sort -z | xargs -0 shasum -a 256 \
+  | shasum -a 256 | cut -c1-10)"
+mkdir -p "$OUT/assets"
+mv "$STAGE" "$OUT/assets/$ASSET_VERSION"
 perl -pi -e "s#(?<=[\"/])assets/#assets/$ASSET_VERSION/#g" "$OUT"/*.html
 
 # Belt and braces: strip any dotfiles that slipped through.

@@ -8,13 +8,13 @@
  * The choice is kept in localStorage, not in a cookie. The "Cookie settings"
  * button in each page footer shows the banner again.
  *
- * The measurement ID is the one for dominicfrancis.co.uk. Reports for this
- * site are filtered by host name in Google Analytics.
+ * The measurement ID belongs to a Google Analytics property for this site
+ * only.
  *
  * All of this is in one file, with no inline script, so the
  * Content-Security-Policy does not need 'unsafe-inline' for scripts.
  */
-const GA_ID = "G-KQEX5744PM";
+const GA_ID = "G-MXEK8FRNN6";
 const CONSENT_KEY = "hi-lo-cookie-consent"; // "granted" or "denied"
 
 window.dataLayer = window.dataLayer || [];

@@ -147,8 +147,8 @@ banner again. The banner is fixed over the bottom of the screen, so it never mov
 While it shows, `consent.js` sets `--consent-height` on `<html>` through the CSSOM. The CSP does
 not block CSSOM writes, and this is the one script-set style; style everything else with
 classes. The `body` padding and the `html` `scroll-padding-bottom` read that property.
-The measurement ID `G-KQEX5744PM` is shared with dominicfrancis.co.uk and
-reports are filtered by host name. `privacy.html` lists every cookie and storage item; update
+The measurement ID `G-MXEK8FRNN6` belongs to a GA4 property for this site only. GA4 names
+its state cookie after the ID (`_ga_MXEK8FRNN6`), so a new ID means a privacy notice update. `privacy.html` lists every cookie and storage item; update
 it when that changes.
 
 The live site is at `hi-lo.dominicfrancis.co.uk`, a CloudFront alias. GitHub Pages served the

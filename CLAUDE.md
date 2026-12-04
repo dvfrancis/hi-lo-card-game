@@ -148,8 +148,9 @@ While it shows, `consent.js` sets `--consent-height` on `<html>` through the CSS
 not block CSSOM writes, and this is the one script-set style; style everything else with
 classes. The `body` padding and the `html` `scroll-padding-bottom` read that property.
 The measurement ID `G-MXEK8FRNN6` belongs to a GA4 property for this site only. GA4 names
-its state cookie after the ID (`_ga_MXEK8FRNN6`), so a new ID means a privacy notice update. `privacy.html` lists every cookie and storage item; update
-it when that changes.
+its state cookie after the ID (`_ga_MXEK8FRNN6`), so a new ID means a privacy notice update.
+`consent.js` removes `_ga_KQEX5744PM`, the cookie of the earlier shared property, on each page
+load. `privacy.html` lists every cookie and storage item; update it when that changes.
 
 The live site is at `hi-lo.dominicfrancis.co.uk`, a CloudFront alias. GitHub Pages served the
 original deployment and README.md still documents that setup as history, under its own

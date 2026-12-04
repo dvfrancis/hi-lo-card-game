@@ -15,6 +15,8 @@
  * Content-Security-Policy does not need 'unsafe-inline' for scripts.
  */
 const GA_ID = "G-MXEK8FRNN6";
+// The visit cookie of the earlier Analytics property, shared with dominicfrancis.co.uk
+const OLD_GA_COOKIE = "_ga_KQEX5744PM";
 const CONSENT_KEY = "hi-lo-cookie-consent"; // "granted" or "denied"
 
 window.dataLayer = window.dataLayer || [];
@@ -65,20 +67,35 @@ function loadAnalytics() {
 }
 
 /**
+ * Remove one cookie on every domain that GA can set it on
+ */
+function removeCookie(name) {
+  const host = location.hostname;
+  const domains = ["", host, `.${host}`, ".dominicfrancis.co.uk"];
+  domains.forEach(domain => {
+    document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domain ? `;domain=${domain}` : ""}`;
+  });
+}
+
+function cookieNames() {
+  return document.cookie.split(";").map(cookie => cookie.split("=")[0].trim());
+}
+
+/**
  * Remove the cookies that GA set, when the visitor withdraws consent
  */
 function clearAnalyticsCookies() {
-  const host = location.hostname;
-  const domains = ["", host, `.${host}`, ".dominicfrancis.co.uk"];
-  document.cookie.split(";").forEach(cookie => {
-    const name = cookie.split("=")[0].trim();
-    if (name.indexOf("_ga") !== 0) {
-      return;
-    }
-    domains.forEach(domain => {
-      document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/${domain ? `;domain=${domain}` : ""}`;
-    });
-  });
+  cookieNames().filter(name => name.indexOf("_ga") === 0).forEach(removeCookie);
+}
+
+/**
+ * Remove the visit cookie of the earlier property. The privacy notice
+ * no longer lists it, and the new tag does not replace it
+ */
+function clearOldAnalyticsCookie() {
+  if (cookieNames().includes(OLD_GA_COOKIE)) {
+    removeCookie(OLD_GA_COOKIE);
+  }
 }
 
 function grantConsent() {
@@ -176,6 +193,7 @@ function showBanner(focus) {
 }
 
 function initConsent() {
+  clearOldAnalyticsCookie();
   document.querySelectorAll(".cookie-settings").forEach(button => {
     button.addEventListener("click", () => showBanner(true));
   });

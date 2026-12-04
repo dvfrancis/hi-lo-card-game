@@ -394,7 +394,7 @@ The website is designed to appeal to all demographics, but the following persona
     - Google Analytics loads only after Accept. With Reject, or no choice, it never loads and sets no cookies.
     - The "Cookie settings" button in each footer shows the banner again. A reject after an accept removes the Google Analytics cookies.
     - The choice is kept in local storage, under `hi-lo-cookie-consent`.
-    - The site uses the Google Analytics measurement ID of dominicfrancis.co.uk. The reports for this site are filtered by host name.
+    - The site has its own Google Analytics property, with the measurement ID `G-MXEK8FRNN6`.
 
 - Dark mode:
 
